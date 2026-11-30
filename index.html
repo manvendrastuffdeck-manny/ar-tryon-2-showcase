@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Internal showcase of the AR Try-On 2.0 image tests: the ask, outputs, failures, pipeline and deployment cost.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000042'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230fb99a'/%3E%3C/svg%3E">
-<title>AR Try-On 2.0</title>
+<title>Project Best of You | GEN-AI Try-On</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -44,6 +44,8 @@
   .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
   .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(15, 185, 154, 0.16); flex: none; }
   h1 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; color: var(--navy); margin: 0 0 18px; text-wrap: balance; max-width: 22ch; }
+  h1 .h1-sub { display: block; margin-top: 14px; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; color: var(--accent-ink); }
+  h1 .h1-sub b { font-weight: 400; color: var(--muted); opacity: 0.45; margin-inline: 0.35em; }
   h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -0.022em; font-weight: 600; color: var(--navy); margin: 0 0 10px; text-wrap: balance; }
   h3 { font-size: 18px; letter-spacing: -0.01em; font-weight: 600; color: var(--navy); margin: 0 0 6px; }
   p { margin: 0 0 14px; text-wrap: pretty; }
@@ -268,8 +270,8 @@
 <div class="panel" id="panel-prd" role="tabpanel" aria-labelledby="tab-prd">
   <header>
     <p class="eyebrow"><i></i>Lenskart · AR Try-On 2.0 · image generation</p>
-    <h1>The customer, wearing the exact frame, in every product photo</h1>
-    <p class="lede">A customer's face scan becomes their own product photos: the frame they are looking at, on their own face, from the front and from the side. This page shows what four rounds of tests produced, where it still fails, and what it takes to run it for every customer.</p>
+    <h1>Project Best of You <span class="h1-sub">GEN-AI Try-On <b aria-hidden="true">|</b> Image Generation Pipeline</span></h1>
+    <p class="lede">Best of You lets a customer snap or upload a photo in the Lenskart app and instantly see themselves in any Lenskart frame, with styling options to match. Every product page shows the frame on them, not on a model.</p>
   </header>
 
   <section class="sec" aria-labelledby="prd-ask">
