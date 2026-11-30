@@ -126,16 +126,30 @@
   .wide img { display: block; width: 100%; height: auto; }
   .wide figcaption { max-width: 90ch; }
 
-  /* internal pipeline: phone frames */
-  .phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 18px; align-items: start; }
-  .phone { margin: 0; min-width: 0; }
-  .phone button { appearance: none; display: block; width: 100%; padding: 7px; border: 0; border-radius: 30px; background: #0d1020; cursor: zoom-in; box-shadow: 0 1px 0 #2a2f45 inset, 0 10px 24px rgba(13,16,32,.14); }
-  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 23px; background: #fff; }
-  .phone figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .phone.pid figcaption { color: var(--ink); }
-  .phones + .col-h2 { margin-top: 40px; }
-  .col-h2 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); border-top: 2px solid var(--accent); padding-top: 10px; margin-top: 8px; }
-  @media (max-width: 820px) { .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } .phone button { border-radius: 24px; padding: 5px; } .phone img { border-radius: 19px; } }
+  /* internal pipeline: one scrolling phone + PID refs */
+  .pipe { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 22px; }
+  .handset { position: relative; width: 100%; max-width: 300px; padding: 9px; border-radius: 44px; background: #0d1020; box-shadow: 0 1px 0 #2a2f45 inset, 0 18px 40px rgba(13,16,32,.18); }
+  .handset .screen { aspect-ratio: 589 / 1280; border-radius: 36px; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; background: #fff; scrollbar-width: none; }
+  .handset .screen::-webkit-scrollbar { display: none; }
+  .handset .screen button { appearance: none; display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; scroll-snap-align: start; }
+  .handset .screen img { display: block; width: 100%; height: auto; }
+  .handset .hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: rgba(13,16,32,.78); color: #fff; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; pointer-events: none; transition: opacity .3s; }
+  .handset.scrolled .hint { opacity: 0; }
+  .pipe-side .col-h2 { margin-top: 0; }
+  .pids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; max-width: 520px; }
+  .pids figure { margin: 0; }
+  .pids button { appearance: none; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: zoom-in; overflow: hidden; }
+  .pids img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+  .pids figcaption, .steps li { font-size: 14px; color: var(--muted); }
+  .pids figcaption { margin-top: 8px; }
+  .steps { margin: 22px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  .col-h2 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); border-top: 2px solid var(--accent); padding-top: 10px; margin: 8px 0 0; }
+  .col-h2.old { color: var(--muted); border-top-color: #b4b9c6; }
+  /* archived: small strip */
+  .mini { display: grid; grid-template-columns: repeat(8, minmax(0, 92px)); gap: 10px; margin-top: 12px; }
+  .mini button { appearance: none; display: block; width: 100%; padding: 3px; border: 0; border-radius: 12px; background: #0d1020; cursor: zoom-in; }
+  .mini img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 2622; object-fit: cover; border-radius: 9px; background: #fff; }
+  @media (max-width: 820px) { .pipe { grid-template-columns: 1fr; gap: 28px; } .handset { margin: 0 auto; } .mini { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   /* outputs */
   .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
@@ -338,14 +352,27 @@
     <p class="lede">The front and side shots from the two recommended models come first, then each test round in order. Every image opens larger on click.</p>
   </header>
   <ul class="jump" aria-label="Jump to a round">
-    <li><a href="#o-app">Internal pipeline testing</a></li><li><a href="#o-best">Best result</a></li><li><a href="#o-r4">Round 4: studio</a></li><li><a href="#o-r3">Round 3: open source</a></li><li><a href="#o-r2">Round 2: prompts</a></li><li><a href="#o-r1">Round 1: eleven models</a></li>
+    <li><a href="#o-app">Internal pipeline testing</a></li><li><a href="#o-best">Best result</a></li><li><a href="#o-r4">Round 4: studio</a></li><li><a href="#o-r3">Round 3: open source</a></li><li><a href="#o-r2">Round 2: prompts</a></li><li><a href="#o-r1">Round 1: eleven models</a></li><li><a href="#o-arch">Pipeline archived</a></li>
   </ul>
 
   <section class="chapter" id="o-app" aria-labelledby="o-app-h">
     <div class="chapter-h"><span class="fnum">Internal</span><h2 id="o-app-h">Internal pipeline testing</h2></div>
-    <p class="story">Screens from the app running the internal pipeline end to end. The first screen is the PID's product page; the next three are the try-on results the pipeline returned for that frame.</p>
-    <div data-phones="c1"></div>
-    <div data-phones="c2"></div>
+    <p class="story">The try-on running inside the app, end to end. Scroll inside the phone: the product page with the try-on, the result view, then two zoomed-in crops of the frame on the face.</p>
+    <div class="pipe">
+      <div class="handset" id="handset">
+        <div class="screen" tabindex="0" aria-label="App screens, scroll to see more" data-screen></div>
+        <span class="hint" aria-hidden="true">Scroll ↓</span>
+      </div>
+      <div class="pipe-side">
+        <p class="col-h2">Product (PID) · what went in</p>
+        <div class="pids" data-pids></div>
+        <ol class="steps">
+          <li>Product page with the try-on preview from the customer's scan.</li>
+          <li>Result view: the customer in the selected frame.</li>
+          <li>Zoomed in: the bat logo on the temple and the frame shape match the product.</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="chapter" id="o-best" aria-labelledby="o-best-h">
@@ -377,6 +404,12 @@
     <div class="chapter-h"><span class="fnum">Round 1</span><h2 id="o-r1-h">One customer, one PID, eleven models</h2></div>
     <p class="story">The first comparison: the customer's scan, the catalog shot and the product photo into every model fal offers for image editing.</p>
     <div data-wides="r1"></div>
+  </section>
+
+  <section class="chapter" id="o-arch" aria-labelledby="o-arch-h">
+    <div class="chapter-h"><span class="fnum">Archived</span><h2 id="o-arch-h">Internal pipeline: archived</h2></div>
+    <p class="story">The first app run. Face realism was correct, but the PID was hallucinating: the frame on the face did not match the product. That is fixed in the run above.</p>
+    <div data-archived></div>
   </section>
   <p class="note">Images are web copies (640 px, grids 1,500 px). Customer photos are real store scans used with permission for this test; keep this page internal.</p>
 </div>
@@ -544,20 +577,36 @@
     c09_135212: { cust: "in_c09.jpg", prod: "prod_135212.jpg", who: "Customer B", pid: "John Jacobs, silver aviator sunglasses (PID 135212)",
       id: { gpt_2_5_flare: { front: 0.716, three_quarter: 0.749 }, nano_banana_pro: { front: 0.646, three_quarter: 0.638 } } }
   };
-  [["c1", "Test 1"], ["c2", "Test 2"]].forEach(function (t) {
-    var box = document.querySelector('[data-phones="' + t[0] + '"]'); if (!box) return;
-    box.appendChild(el("p", "col-h2", t[1] + " · product page + 3 try-on outputs"));
-    var g = el("div", "phones");
-    [["0-pid", "Product page (PID)"], ["1", "Try-on output 1"], ["2", "Try-on output 2"], ["3", "Try-on output 3"]].forEach(function (s) {
-      var src = "img/app_" + t[0] + "_" + s[0] + ".jpg", cap = t[1] + ". " + s[1];
-      var f = el("figure", "phone" + (s[0] === "0-pid" ? " pid" : "")), b = el("button"), im = el("img");
-      b.type = "button"; b.setAttribute("aria-label", "Open " + cap);
-      im.src = src; im.alt = cap; im.loading = "lazy"; im.decoding = "async";
-      b.appendChild(im); b.addEventListener("click", function () { open(src, cap); });
-      f.appendChild(b); f.appendChild(el("figcaption", "", s[1])); g.appendChild(f);
+  (function () {
+    var scr = document.querySelector("[data-screen]"), hs = document.getElementById("handset");
+    [["appUI", "Product page with the try-on preview"], ["appUI2", "Try-on result"], ["zoomin1", "Zoomed in, front"], ["zoomin2", "Zoomed in, temple"]].forEach(function (s) {
+      var src = "img/pv2_" + s[0] + ".jpg", b = el("button"), im = el("img");
+      b.type = "button"; b.setAttribute("aria-label", "Open " + s[1]);
+      im.src = src; im.alt = s[1]; im.decoding = "async";
+      b.appendChild(im); b.addEventListener("click", function () { open(src, s[1]); }); scr.appendChild(b);
     });
-    box.appendChild(g);
-  });
+    scr.addEventListener("scroll", function () { if (scr.scrollTop > 20) hs.classList.add("scrolled"); }, { passive: true });
+    var pd = document.querySelector("[data-pids]");
+    [["pid1", "Front"], ["pid2", "Side"]].forEach(function (s) {
+      var src = "img/pv2_" + s[0] + ".jpg", cap = "Product, " + s[1].toLowerCase(), f = el("figure"), b = el("button"), im = el("img");
+      b.type = "button"; b.setAttribute("aria-label", "Open " + cap);
+      im.src = src; im.alt = cap; im.loading = "lazy";
+      b.appendChild(im); b.addEventListener("click", function () { open(src, cap); });
+      f.appendChild(b); f.appendChild(el("figcaption", "", s[1])); pd.appendChild(f);
+    });
+    var ar = document.querySelector("[data-archived]");
+    [["c1", "Test 1"], ["c2", "Test 2"]].forEach(function (t) {
+      ar.appendChild(el("p", "col-h2 old", t[1] + " · product page + 3 outputs"));
+      var g = el("div", "mini");
+      ["0-pid", "1", "2", "3"].forEach(function (k) {
+        var src = "img/app_" + t[0] + "_" + k + ".jpg", cap = t[1] + (k === "0-pid" ? ". Product page" : ". Output " + k) + " (archived)";
+        var b = el("button"), im = el("img"); b.type = "button"; b.setAttribute("aria-label", "Open " + cap);
+        im.src = src; im.alt = cap; im.loading = "lazy";
+        b.appendChild(im); b.addEventListener("click", function () { open(src, cap); }); g.appendChild(b);
+      });
+      ar.appendChild(g);
+    });
+  })();
 
   document.querySelectorAll("[data-hero]").forEach(function (row) {
     var k = row.getAttribute("data-hero"), h = HERO[k];
@@ -653,7 +702,7 @@
   var TABS = ["prd", "outputs", "fails", "wiring", "cost"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
-  var JUMPS = { "o-app": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
+  var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
   function fromHash() { var h = (location.hash || "").replace(/^#/, ""); if (JUMPS[h]) return "outputs"; return TABS.indexOf(h) >= 0 ? h : "prd"; }
   function select(t, focus) {
     TABS.forEach(function (k) {
