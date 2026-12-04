@@ -1,0 +1,194 @@
+{
+ "source": "ar_try_on_2_projection.xlsx",
+ "synced": "2026-12-04T16:09+05:30",
+ "sheets": [
+  {
+   "title": "AR Try On 2.0 | 1 PID(s) per user",
+   "sheet": "1 PID - 3 Images",
+   "growth": 1.5,
+   "cost_per_user_inr": 20.0,
+   "cost_per_user_usd": 0.21,
+   "pids_per_user": 1,
+   "rows": [
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "Android",
+     "baseline": 45287,
+     "images_per_user": 3
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "iOS",
+     "baseline": 15441,
+     "images_per_user": 3
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "mWeb",
+     "baseline": 17621,
+     "images_per_user": 3
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "Overall",
+     "baseline": 78348,
+     "images_per_user": 3
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "Android",
+     "baseline": 44439,
+     "images_per_user": 3
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "iOS",
+     "baseline": 15926,
+     "images_per_user": 3
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "mWeb",
+     "baseline": 19062,
+     "images_per_user": 3
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "Overall",
+     "baseline": 79427,
+     "images_per_user": 3
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "Android",
+     "baseline": 48763,
+     "images_per_user": 3
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "iOS",
+     "baseline": 12665,
+     "images_per_user": 3
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "mWeb",
+     "baseline": 19216,
+     "images_per_user": 3
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "Overall",
+     "baseline": 80644,
+     "images_per_user": 3
+    }
+   ]
+  },
+  {
+   "title": "AR Try On 2.0 | 3 PID(s) per user",
+   "sheet": "3 PIDs - 9 Images",
+   "growth": 1.5,
+   "cost_per_user_inr": 60.0,
+   "cost_per_user_usd": 0.63,
+   "pids_per_user": 3,
+   "rows": [
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "Android",
+     "baseline": 45287,
+     "images_per_user": 9
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "iOS",
+     "baseline": 15441,
+     "images_per_user": 9
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "mWeb",
+     "baseline": 17621,
+     "images_per_user": 9
+    },
+    {
+     "month": "September 2026",
+     "days": 30,
+     "platform": "Overall",
+     "baseline": 78348,
+     "images_per_user": 9
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "Android",
+     "baseline": 44439,
+     "images_per_user": 9
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "iOS",
+     "baseline": 15926,
+     "images_per_user": 9
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "mWeb",
+     "baseline": 19062,
+     "images_per_user": 9
+    },
+    {
+     "month": "October 2026",
+     "days": 31,
+     "platform": "Overall",
+     "baseline": 79427,
+     "images_per_user": 9
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "Android",
+     "baseline": 48763,
+     "images_per_user": 9
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "iOS",
+     "baseline": 12665,
+     "images_per_user": 9
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "mWeb",
+     "baseline": 19216,
+     "images_per_user": 9
+    },
+    {
+     "month": "November 2026",
+     "days": 30,
+     "platform": "Overall",
+     "baseline": 80644,
+     "images_per_user": 9
+    }
+   ]
+  }
+ ]
+}
