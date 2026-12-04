@@ -228,6 +228,7 @@
   .seg button { appearance: none; border: 0; background: none; font: 500 13px/1 var(--display); color: var(--muted); padding: 0 14px; border-radius: 999px; cursor: pointer; min-height: 36px; white-space: nowrap; transition: background .15s ease, color .15s ease; }
   .seg button:hover { color: var(--navy); }
   .seg button[aria-checked="true"] { background: var(--navy); color: #fff; }
+  @media (max-width: 420px) { .seg button { padding: 0 10px; } }
   .bars { margin-top: 24px; display: grid; gap: 12px; max-width: 980px; }
   .bar { display: grid; grid-template-columns: 240px minmax(0, 1fr) 76px; gap: 16px; align-items: center; font-size: 14px; }
   .bar .nm { color: var(--ink); }
@@ -609,13 +610,14 @@
       <h2 id="op-vol">Volume: who will use it</h2>
       <div class="ctl">
         <div class="seg" role="radiogroup" aria-label="Use case" data-seg="use">
-          <button type="button" role="radio" aria-checked="true" data-val="0">1 PID · 3 images</button>
-          <button type="button" role="radio" aria-checked="false" data-val="1">3 PIDs · 9 images</button>
+          <button type="button" role="radio" aria-checked="true" data-val="1">1 PID · 3 images</button>
+          <button type="button" role="radio" aria-checked="false" data-val="2">2 PIDs · 6 images</button>
+          <button type="button" role="radio" aria-checked="false" data-val="3">3 PIDs · 9 images</button>
         </div>
         <div class="seg" role="radiogroup" aria-label="Month" data-seg="month"></div>
       </div>
     </div>
-    <p class="prose muted">Daily AR try-on users today, plus 50% for the new try-on. This is how many image requests the system must serve. At the sheet's own price of <span data-v="sheetUser">₹20</span> per user:</p>
+    <p class="prose muted">Daily AR try-on users today, plus 50% for the new try-on. This is how many image requests the system must serve. At the sheet's price of ₹20 per PID, that is <span data-v="sheetUser">₹20</span> per user:</p>
     <div class="kpis">
       <div class="kpi"><span class="k">Users a day</span><span class="v" data-v="usersDay">—</span><span class="d" data-v="usersDayD">—</span></div>
       <div class="kpi"><span class="k">Images a day</span><span class="v" data-v="imgsDay">—</span><span class="d" data-v="imgsMonth">—</span></div>

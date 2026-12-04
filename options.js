@@ -20,7 +20,7 @@
     { pid: "242949", name: "Vincent Chase VC S19330", width: 132, size: "55-15-145", url: "models/sku_242949.glb" },
     { pid: "243141", name: "Lenskart LK S18940", width: 144, size: "56-18-150", url: "models/sku_243141.glb" }
   ];
-  var D = null, st = { use: 0, month: null, sec: 3, gpu: 220, peak: 2.5 };
+  var D = null, st = { use: 1, month: null, sec: 3, gpu: 220, peak: 2.5 };
 
   function q(s) { return root.querySelector(s); }
   function setV(k, t) { root.querySelectorAll('[data-v="' + k + '"]').forEach(function (n) { n.textContent = t; }); }
@@ -35,7 +35,15 @@
   function num(n) { return Math.round(n).toLocaleString("en-IN"); }
   function short(n) { return n >= 1e7 ? (n / 1e7).toFixed(2) + " crore" : n >= 1e5 ? (n / 1e5).toFixed(2) + " lakh" : num(n); }
 
-  function sheet(use) { return D.sheets[Math.min(use, D.sheets.length - 1)]; }
+  // use = PIDs per user. A sheet for that count wins; otherwise scale the 1-PID sheet (same users, 3 images and the sheet's per-PID cost for each PID).
+  function sheet(use) {
+    var real = D.sheets.filter(function (s) { return s.pids_per_user === use; })[0];
+    if (real) return real;
+    var b = D.sheets.filter(function (s) { return s.pids_per_user === 1; })[0] || D.sheets[0], k = use / (b.pids_per_user || 1);
+    return { sheet: b.sheet, title: b.title, derived: use, growth: b.growth, pids_per_user: use,
+      cost_per_user_inr: b.cost_per_user_inr * k, cost_per_user_usd: b.cost_per_user_usd && b.cost_per_user_usd * k,
+      rows: b.rows.map(function (r) { return Object.assign({}, r, { images_per_user: r.images_per_user * k }); }) };
+  }
   function months() { var seen = []; D.sheets[0].rows.forEach(function (r) { if (seen.indexOf(r.month) < 0) seen.push(r.month); }); return seen; }
   function overall(use, month) {
     var s = sheet(use), rows = s.rows.filter(function (r) { return r.month === month; });
@@ -52,7 +60,7 @@
   function pidCost(o, self) { return o.id === "h3self" ? self.pid : o.id === "d3" ? D3_PID : o.usd * 3 * FX; }
 
   function paintBrief() {
-    var last = months()[months().length - 1], v = overall(0, last);
+    var last = months()[months().length - 1], v = overall(1, last);
     var s = selfHost(v, { sec: 3, gpu: 220, peak: 2.5 });
     var today = OPTS[0].usd * 3 * FX;
     setV("todayPid", rs(today));
@@ -83,7 +91,9 @@
         '</td><td class="n" data-label="Cost a day">' + rs(t * s.cost_per_user_inr) + '</td><td class="n" data-label="Cost a month">' + rs(t * s.cost_per_user_inr * r.days) + "</td>";
       tb.appendChild(tr);
     });
-    setV("volNote", "From the sheet \"" + s.sheet + "\": " + s.title.replace(/^AR Try On 2\.0 \| /, "") + ", " + st.month + " (" + v.days + " days). Overall is the sheet's own Overall row.");
+    setV("volNote", (s.derived
+      ? "Worked out from the sheet \"" + s.sheet + "\" at " + s.derived + " PIDs (" + v.ipu + " images) per user: same users, " + rs(s.cost_per_user_inr) + " per user. "
+      : "From the sheet \"" + s.sheet + "\": " + s.title.replace(/^AR Try On 2\.0 \| /, "") + ". ") + st.month + " (" + v.days + " days). Overall is the sheet's own Overall row.");
     // options
     var max = 0; OPTS.forEach(function (o) { max = Math.max(max, pidCost(o, self)); }); max *= 1.08;
     var bars = q("#optBars"); bars.textContent = "";
