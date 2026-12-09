@@ -301,6 +301,14 @@
     .wire { grid-template-columns: minmax(0, 1fr); }
     .grid.g6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .nb3dl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .nb3btn { display: inline-flex; align-items: center; max-width: 100%; padding: 11px 18px; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--navy); }
+  .nb3btn.ghost { background: #fff; color: var(--navy); }
+  .nb3btn:hover { opacity: .88; }
+  .nb3pages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+  .nb3pg { margin: 0; min-width: 0; }
+  .nb3pg img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .nb3pg figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -315,6 +323,7 @@
       <button type="button" role="tab" id="tab-wiring" class="tab" aria-selected="false" aria-controls="panel-wiring" tabindex="-1" data-tab="wiring">Wiring</button>
       <button type="button" role="tab" id="tab-cost" class="tab" aria-selected="false" aria-controls="panel-cost" tabindex="-1" data-tab="cost">Scale &amp; cost</button>
       <button type="button" role="tab" id="tab-options" class="tab" aria-selected="false" aria-controls="panel-options" tabindex="-1" data-tab="options">Cost options</button>
+      <button type="button" role="tab" id="tab-nb3" class="tab" aria-selected="false" aria-controls="panel-nb3" tabindex="-1" data-tab="nb3">NB3 test</button>
     </div>
   </div>
 
@@ -770,6 +779,31 @@
   </section>
 </div>
 
+<!-- ============================ NB3 TEST ============================ -->
+<div class="panel" id="panel-nb3" role="tabpanel" aria-labelledby="tab-nb3" hidden>
+  <header>
+    <p class="eyebrow"><i></i>Nano Banana 3 · tested 9 December 2026</p>
+    <h1>NB3 test</h1>
+    <p class="lede">Nano Banana 3 against GPT Image 2.5 and 2.6 in the try-on Studio: one customer, PID 135212, three poses, Low, Medium and High. <b>GPT Image 2.5 stays the pick.</b> Nano Banana 3 is the cheapest at Low and Medium, but it keeps the face less well.</p>
+    <div class="nb3dl">
+      <a class="nb3btn" href="nb3/NB3-test-report.pdf" download>Download the report (PDF, 9 pages)</a>
+      <a class="nb3btn ghost" href="nb3/RR-126-nano-banana-3-report.pdf" target="_blank" rel="noopener">More test samples: RR #126 launch-day report (PDF)</a>
+    </div>
+  </header>
+
+  <section class="sec nb3pages" aria-label="Report pages">
+    <figure class="nb3pg"><img src="nb3/page-1.jpg" width="1600" height="900" loading="eager" alt="Title: Nano Banana 3 on the try-on Studio"><figcaption>01 · Title</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-2.jpg" width="1600" height="900" loading="eager" alt="Verdict: GPT Image 2.5 stays the pick, Nano Banana 3 is cheaper, not closer"><figcaption>02 · Verdict</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-3.jpg" width="1600" height="900" loading="lazy" alt="Nano Banana 3 outputs with cost at Low, Medium and High"><figcaption>03 · Outputs with cost</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-4.jpg" width="1600" height="900" loading="lazy" alt="Side by side at High: Nano Banana 3, GPT Image 2.5, GPT Image 2.6"><figcaption>04 · Side by side · High</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-5.jpg" width="1600" height="900" loading="lazy" alt="Side by side at Medium: Nano Banana 3, GPT Image 2.5, GPT Image 2.6"><figcaption>05 · Side by side · Medium</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-6.jpg" width="1600" height="900" loading="lazy" alt="Side by side at Low: Nano Banana 3, GPT Image 2.5, GPT Image 2.6"><figcaption>06 · Side by side · Low</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-7.jpg" width="1600" height="900" loading="lazy" alt="Skin up close: before and after the NB3 prompt fix, against GPT"><figcaption>07 · Skin up close</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-8.jpg" width="1600" height="900" loading="lazy" alt="More test samples from the RR #126 launch-day test"><figcaption>08 · More test samples · RR #126</figcaption></figure>
+    <figure class="nb3pg"><img src="nb3/page-9.jpg" width="1600" height="900" loading="lazy" alt="How the test was run"><figcaption>09 · How it was run</figcaption></figure>
+  </section>
+</div>
+
 <p class="foot">Lenskart · AR Try-On 2.0 · internal showcase · test results from 11 to 12 November 2026 · working numbers, subject to change.</p>
 </div>
 
@@ -946,7 +980,7 @@
   });
 
   /* ---------- tabs ---------- */
-  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options"];
+  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
   var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
