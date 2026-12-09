@@ -308,6 +308,8 @@
   .nb3pages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
   .nb3pg { margin: 0; min-width: 0; }
   .nb3pg img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .nb3link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border: 1px solid var(--line); border-radius: 12px; }
+  .nb3link p { margin: 0; font-size: 17px; font-weight: 600; }
   .nb3pg figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -799,8 +801,7 @@
     <figure class="nb3pg"><img src="nb3/page-5.jpg" width="1600" height="900" loading="lazy" alt="Side by side at Medium: Nano Banana 3, GPT Image 2.5, GPT Image 2.6"><figcaption>05 · Side by side · Medium</figcaption></figure>
     <figure class="nb3pg"><img src="nb3/page-6.jpg" width="1600" height="900" loading="lazy" alt="Side by side at Low: Nano Banana 3, GPT Image 2.5, GPT Image 2.6"><figcaption>06 · Side by side · Low</figcaption></figure>
     <figure class="nb3pg"><img src="nb3/page-7.jpg" width="1600" height="900" loading="lazy" alt="Skin up close: before and after the NB3 prompt fix, against GPT"><figcaption>07 · Skin up close</figcaption></figure>
-    <figure class="nb3pg"><img src="nb3/page-8.jpg" width="1600" height="900" loading="lazy" alt="More test samples from the RR #126 launch-day test"><figcaption>08 · More test samples · RR #126</figcaption></figure>
-    <figure class="nb3pg"><img src="nb3/page-9.jpg" width="1600" height="900" loading="lazy" alt="How the test was run"><figcaption>09 · How it was run</figcaption></figure>
+    <figure class="nb3pg"><div class="nb3link"><p>More test samples from the RR #126 launch-day test</p><a class="nb3btn" href="https://drive.google.com/file/d/1uh2h0Rgk2y9ZaKFB3xx-gH_Le_t2-SzV/view" target="_blank" rel="noopener">Open in Google Drive ↗</a></div><figcaption>08 · More test samples · RR #126</figcaption></figure>
   </section>
 </div>
 
