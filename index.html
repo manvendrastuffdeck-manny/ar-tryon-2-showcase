@@ -385,16 +385,16 @@
       <table class="stack">
         <thead><tr><th scope="col">Model</th><th scope="col">Unit price</th><th scope="col">Identity</th><th scope="col">Time</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
-          <tr class="best"><th scope="row">GPT Image 2.5 Flare<br><span class="muted mono">OpenAI, closed</span></th><td class="n" data-label="Unit price">~$0.20<br><span class="muted mono">per image, est.</span></td><td class="n" data-label="Identity">0.74</td><td class="n" data-label="Time">~45 s</td><td data-label="Verdict"><span class="chip pick">Recommended</span> Most faithful face in both approaches; keeps small details such as a bindi.</td></tr>
-          <tr class="best"><th scope="row">Nano Banana Pro<br><span class="muted mono">Google, closed</span></th><td class="n" data-label="Unit price">$0.15<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0.59</td><td class="n" data-label="Time">~34 s</td><td data-label="Verdict"><span class="chip pick">Backup</span> Clean studio look, faster and cheaper; face a little less exact.</td></tr>
-          <tr><th scope="row">Seedream 5 Pro<br><span class="muted mono">ByteDance, closed</span></th><td class="n" data-label="Unit price">$0.07<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0.71</td><td class="n" data-label="Time">~43 s</td><td data-label="Verdict"><span class="chip warn">Watch</span> Good score at half the price; frames came out thicker on side views.</td></tr>
+          <tr class="best"><th scope="row">GPT Image 2.5 Flare<br><span class="muted mono">OpenAI, closed</span></th><td class="n" data-label="Unit price">$0.072<br><span class="muted mono">per image, measured · Sunburst $0.080</span></td><td class="n" data-label="Identity">0.74</td><td class="n" data-label="Time">~45 s</td><td data-label="Verdict"><span class="chip pick">Recommended</span> Most faithful face in both approaches; keeps small details such as a bindi.</td></tr>
+          <tr class="best"><th scope="row">Nano Banana Pro<br><span class="muted mono">Google, closed</span></th><td class="n" data-label="Unit price">$0.15<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0.59</td><td class="n" data-label="Time">~34 s</td><td data-label="Verdict"><span class="chip pick">Backup</span> Clean studio look and faster, but about twice the price; face a little less exact.</td></tr>
+          <tr><th scope="row">Seedream 5 Pro<br><span class="muted mono">ByteDance, closed</span></th><td class="n" data-label="Unit price">$0.07<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0.71</td><td class="n" data-label="Time">~43 s</td><td data-label="Verdict"><span class="chip warn">Watch</span> Good score at a similar price; frames came out thicker on side views.</td></tr>
           <tr><th scope="row">Qwen Image Edit 2511<br><span class="muted mono">open source</span></th><td class="n" data-label="Unit price">$0.03<br><span class="muted mono">per image on fal</span></td><td class="n" data-label="Identity">0.73</td><td class="n" data-label="Time">~22 s</td><td data-label="Verdict"><span class="chip warn">Not yet</span> Scores well, but the face does not look like the customer to the eye.</td></tr>
           <tr class="out"><th scope="row">FLUX.2 Klein 9B<br><span class="muted mono">open, non-commercial</span></th><td class="n" data-label="Unit price">$0.04<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0.51</td><td class="n" data-label="Time">~11 s</td><td data-label="Verdict"><span class="chip bad">Dropped</span> Fast, but the face drifts and the licence blocks commercial use.</td></tr>
           <tr class="out"><th scope="row">Seedream 4.5, FLUX Kontext Max, GPT Image 2<br><span class="muted mono">closed</span></th><td class="n" data-label="Unit price">$0.04 to $0.20<br><span class="muted mono">per image</span></td><td class="n" data-label="Identity">0 to 0.36</td><td class="n" data-label="Time">20 to 118 s</td><td data-label="Verdict"><span class="chip bad">Dropped</span> Left the catalog model's face in place, or drifted badly.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Unit prices are fal's listed rates on 2026-11-11. GPT Image 2.5 is billed by tokens, so its price is an estimate to confirm on the first invoice. Identity scores come from small samples (4 to 8 images per model) and have not yet been checked against human ratings.</p>
+    <p class="note">Unit prices are fal's listed rates on 2026-11-11, except GPT Image 2.5: it is billed by tokens, so its price is the measured average of our own studio calls at high quality, from the token usage OpenAI returns: 2.5 Sunburst (the default) $0.080, 2.5 Flare $0.072, 2.6 Sunburst $0.074. Identity scores come from small samples (4 to 8 images per model) and have not yet been checked against human ratings.</p>
   </section>
 
   <section class="sec" aria-labelledby="prd-path">
@@ -553,7 +553,7 @@
   </header>
 
   <div class="kpis">
-    <div class="kpi pick"><span class="k">GPT Image 2.5 · per frame</span><span class="v">~$0.40</span><span class="d">front + side, recommended</span></div>
+    <div class="kpi pick"><span class="k">GPT Image 2.5 · per frame</span><span class="v">$0.16</span><span class="d">front + side, recommended</span></div>
     <div class="kpi"><span class="k">Nano Banana Pro · per frame</span><span class="v">$0.30</span><span class="d">front + side, backup</span></div>
     <div class="kpi"><span class="k">Time per frame</span><span class="v">~45 s</span><span class="d">both images made in parallel</span></div>
   </div>
@@ -561,7 +561,7 @@
   <section class="sec" aria-labelledby="c-pick">
     <h2 id="c-pick">The pick: GPT Image 2.5 first, Nano Banana Pro as backup</h2>
     <div class="callout pickbox">
-      <p><b>GPT Image 2.5 Flare</b> gave the most faithful face in every approach we tried (0.74 in the studio setup, 0.60 in the catalog pose) and kept small identity details. It costs about a third more than Nano Banana Pro and takes about 10 seconds longer.</p>
+      <p><b>GPT Image 2.5 Flare</b> gave the most faithful face in every approach we tried (0.74 in the studio setup, 0.60 in the catalog pose) and kept small identity details. It costs about half as much as Nano Banana Pro (Flare $0.072, Sunburst $0.080, against $0.15 per image) and takes about 10 seconds longer.</p>
       <p><b>Nano Banana Pro</b> stays as the backup: images that fail the check on GPT Image 2.5 regenerate here, and it keeps the service running if one provider has an outage.</p>
     </div>
   </section>
@@ -573,15 +573,15 @@
       <table class="stack">
         <thead><tr><th scope="col">Scenario</th><th scope="col">Images a month</th><th scope="col">GPT Image 2.5</th><th scope="col">Nano Banana Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Pilot<br><span class="muted mono">1,000 power customers × 5 frames</span></th><td class="n" data-label="Images">10,000 once</td><td class="n" data-label="GPT Image 2.5">~$2,000</td><td class="n" data-label="Nano Banana Pro">$1,500</td></tr>
-          <tr><th scope="row">Stores, 1 frame each<br><span class="muted mono">2,400 scans a day</span></th><td class="n" data-label="Images">144,000</td><td class="n" data-label="GPT Image 2.5">~$28,800</td><td class="n" data-label="Nano Banana Pro">$21,600</td></tr>
-          <tr><th scope="row">Stores, 5 frames each</th><td class="n" data-label="Images">720,000</td><td class="n" data-label="GPT Image 2.5">~$144,000</td><td class="n" data-label="Nano Banana Pro">$108,000</td></tr>
-          <tr><th scope="row">Stores + web, 1 frame each<br><span class="muted mono">7,700 scans a day</span></th><td class="n" data-label="Images">462,000</td><td class="n" data-label="GPT Image 2.5">~$92,400</td><td class="n" data-label="Nano Banana Pro">$69,300</td></tr>
-          <tr><th scope="row">Stores + web, 5 frames each</th><td class="n" data-label="Images">2.31 million</td><td class="n" data-label="GPT Image 2.5">~$462,000</td><td class="n" data-label="Nano Banana Pro">$346,500</td></tr>
+          <tr><th scope="row">Pilot<br><span class="muted mono">1,000 power customers × 5 frames</span></th><td class="n" data-label="Images">10,000 once</td><td class="n" data-label="GPT Image 2.5">$800</td><td class="n" data-label="Nano Banana Pro">$1,500</td></tr>
+          <tr><th scope="row">Stores, 1 frame each<br><span class="muted mono">2,400 scans a day</span></th><td class="n" data-label="Images">144,000</td><td class="n" data-label="GPT Image 2.5">$11,520</td><td class="n" data-label="Nano Banana Pro">$21,600</td></tr>
+          <tr><th scope="row">Stores, 5 frames each</th><td class="n" data-label="Images">720,000</td><td class="n" data-label="GPT Image 2.5">$57,600</td><td class="n" data-label="Nano Banana Pro">$108,000</td></tr>
+          <tr><th scope="row">Stores + web, 1 frame each<br><span class="muted mono">7,700 scans a day</span></th><td class="n" data-label="Images">462,000</td><td class="n" data-label="GPT Image 2.5">$36,960</td><td class="n" data-label="Nano Banana Pro">$69,300</td></tr>
+          <tr><th scope="row">Stores + web, 5 frames each</th><td class="n" data-label="Images">2.31 million</td><td class="n" data-label="GPT Image 2.5">$184,800</td><td class="n" data-label="Nano Banana Pro">$346,500</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Monthly figures use 30 days. GPT Image 2.5 at ~$0.20 per image (token-billed estimate), Nano Banana Pro at $0.15 per image (fal). Working estimates, not quotes.</p>
+    <p class="note">Monthly figures use 30 days. GPT Image 2.5 at $0.080 per image (Sunburst, high quality, measured average of our studio calls), Nano Banana Pro at $0.15 per image (fal list price). On GPT Image 2.6 ($0.074 measured) the GPT column is about 8% lower.</p>
   </section>
 
   <section class="sec" aria-labelledby="c-save">
@@ -590,7 +590,7 @@
       <li><b>Generate only what is looked at.</b> Make images for the frames a customer opens or shortlists, not the whole catalog.</li>
       <li><b>Cache by look.</b> A returning customer whose look has not changed costs nothing.</li>
       <li><b>Buy direct and in batch.</b> Google lists Nano Banana Pro at about $0.134 per image direct, and about half that in batch mode for overnight pre-generation of power customers. To be confirmed with Google.</li>
-      <li><b>Try a lower quality setting.</b> GPT Image 2.5 has cheaper quality levels; they have not been tested for face accuracy yet.</li>
+      <li><b>Try a lower quality setting.</b> GPT Image 2.5 measures $0.043 per image at Low and $0.048 at Medium, against $0.080 at High. Face accuracy at those levels has only been checked on one customer so far (NB3 test tab).</li>
     </ul>
   </section>
 
@@ -791,6 +791,7 @@
       <a class="nb3btn" href="nb3/NB3-test-report.pdf" download>Download the report (PDF, 9 pages)</a>
       <a class="nb3btn ghost" href="nb3/RR-126-nano-banana-3-report.pdf" target="_blank" rel="noopener">More test samples: RR #126 launch-day report (PDF)</a>
     </div>
+    <p class="note">GPT costs in this report come from this one test run (PID 135212, three images per setting), where 2.5 and 2.6 at High both came to $0.079 per image. Averaged over all our studio calls at High, GPT Image 2.5 Sunburst costs <b>$0.080</b> per image and GPT Image 2.6 Sunburst <b>$0.074</b>.</p>
   </header>
 
   <section class="sec nb3pages" aria-label="Report pages">
