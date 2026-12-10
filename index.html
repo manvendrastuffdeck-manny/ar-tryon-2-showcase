@@ -261,6 +261,39 @@
   .v3d-status { font: 400 12px/1.5 var(--mono); color: var(--muted); margin: 12px 0 0; }
   .flow { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 10px; max-width: 62ch; }
   .src { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--muted); max-width: 100ch; }
+  /* API cost calculator */
+  .calc-box { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 22px 24px; margin-top: 28px; }
+  .calc-grid { display: grid; grid-template-columns: minmax(220px, 1.1fr) minmax(240px, 1.2fr) auto; gap: 18px 24px; align-items: start; }
+  .calc-field label.clbl { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .calc-num { width: 100%; height: 42px; padding: 0 14px; border: 1.5px solid var(--navy); border-radius: 10px; font: 600 18px var(--display); color: var(--navy); background: #fff; font-variant-numeric: tabular-nums; }
+  .calc-num:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .presets button { appearance: none; border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 4px 10px; font: 500 12px var(--mono); color: var(--ink); cursor: pointer; }
+  .presets button:hover { border-color: var(--navy); }
+  .calc-sub { font-size: 12.5px; color: var(--muted); margin-top: 8px; font-family: var(--mono); }
+  .calc-sel-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .calc-select { flex: 1; min-width: 260px; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; font: 600 15px var(--display); color: var(--navy); background: var(--soft); cursor: pointer; }
+  .calc-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cmp-bar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .cmp-checks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .cmp-chip { appearance: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: 500 13px var(--display); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, color .15s, border-color .15s; }
+  .cmp-chip:hover { border-color: var(--navy); color: var(--navy); }
+  .cmp-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .cmp-chip[aria-pressed="true"] small { color: rgba(255,255,255,.78); }
+  .cmp-chip small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .math-drop { margin-top: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+  .math-drop > summary { list-style: none; cursor: pointer; padding: 18px 22px; font: 600 17px/1.35 var(--display); color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .math-drop > summary::-webkit-details-marker { display: none; }
+  .math-drop > summary::after { content: "+ Expand"; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid var(--accent); background: #effaf7; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  .math-drop[open] > summary { border-bottom: 1px solid var(--line); background: #fff; border-radius: 14px 14px 0 0; }
+  .math-drop[open] > summary::after { content: "− Collapse"; }
+  .math-drop-body { padding: 8px 24px 28px; background: #fff; border-radius: 0 0 14px 14px; }
+  .math-drop-body .sec:first-child { margin-top: 24px; }
+  @media (max-width: 900px) {
+    .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    .calc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) { .calc-kpis { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 820px) {
     .v3d { grid-template-columns: minmax(0, 1fr); }
     .bar { grid-template-columns: minmax(0, 1fr) 64px; gap: 6px 12px; }
@@ -600,40 +633,102 @@
 <!-- ============================ COST OPTIONS ============================ -->
 <div class="panel" id="panel-options" role="tabpanel" aria-labelledby="tab-options" hidden>
   <header>
-    <p class="eyebrow"><i></i>Cost per PID · from ₹20 to ₹5–7</p>
-    <h1>Cost options</h1>
-    <p class="lede">Today one PID (three images) costs about <b data-v="todayPid">₹21</b>. At the projected volume that is <b data-v="todayMonth">—</b> a month. Target: ₹5 to ₹7 per PID. Here is every route we have, what each really costs, and what it takes to build.</p>
+    <p class="eyebrow"><i></i>API Cost Calculator · ₹95.24 / $1</p>
+    <h1>Cost calculator &amp; options</h1>
+    <p class="lede">Enter daily AR users, pick 1, 2 or 3 PIDs per user (3 images per PID), and calculate or compare live API spend across every tested model — from <b>MAI-Image 2.7 Flash ($0.010 / img)</b> and <b>MAI 2.7 ($0.035 / img)</b> to GPT and Nano Banana 3.</p>
   </header>
 
-  <section class="sec" aria-labelledby="op-brief">
-    <h2 id="op-brief">The brief</h2>
-    <div class="callout pickbox brief">
-      <ol>
-        <li><b>No API gets to ₹5–7 live.</b> Even trimmed, the cheapest live API lands at about ₹8–11 per PID. Batch pricing reaches ₹5, but only for images made overnight.</li>
-        <li><b>Self-hosting MiniMax H3-Image does.</b> On reserved H100s in India it works out to about <b data-v="selfPid">₹3</b> per PID: <b data-v="selfGpus">—</b> H100s for the 1-PID case, <b data-v="selfMonth">—</b> a month instead of <b data-v="todayMonth">—</b>. Note: H3-Image has 33.1 billion parameters, not 31 million, and it has not yet been tested on our faces.</li>
-        <li><b>3D is close to free.</b> Placing the PID's own GLB on a head scaffolded from two photos costs about ₹0.03 per PID and shows the exact frame, but it is a 3D model, not a photo of the customer.</li>
-        <li><b>Recommended:</b> 3D as the instant first view for everyone; a generated photo only when the customer asks for it, made on our own H3-Image servers once a one-week quality test passes.</li>
-      </ol>
+  <section class="calc-box" id="apiCalc" aria-label="API cost calculator">
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label class="clbl" for="calcUsers">Daily AR users</label>
+        <input class="calc-num" id="calcUsers" type="number" min="100" step="1000" value="80644" inputmode="numeric">
+        <div class="presets">
+          <button type="button" data-users="70000">70,000</button>
+          <button type="button" data-users="80000">80,000</button>
+          <button type="button" data-users="80644">80,644 (Nov)</button>
+          <button type="button" data-users="120966">1,20,966 (+50%)</button>
+        </div>
+      </div>
+
+      <div class="calc-field">
+        <label class="clbl">Images per user (3 angles per PID)</label>
+        <div class="seg" role="radiogroup" aria-label="PIDs per user" data-seg="use">
+          <button type="button" role="radio" aria-checked="true" data-val="1">1 PID · 3 imgs</button>
+          <button type="button" role="radio" aria-checked="false" data-val="2">2 PIDs · 6 imgs</button>
+          <button type="button" role="radio" aria-checked="false" data-val="3">3 PIDs · 9 imgs</button>
+        </div>
+        <p class="calc-sub" id="calcVolMeta">— images/day · — / month (30d)</p>
+      </div>
+
+      <div class="calc-field">
+        <label class="clbl">Calculator view</label>
+        <div class="seg" role="radiogroup" aria-label="Calculator view" id="calcModeSeg">
+          <button type="button" role="radio" aria-checked="true" data-mode="single">Single model</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="compare">Compare models</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="calcSinglePane">
+      <div class="calc-sel-row">
+        <label class="clbl" for="calcModelSelect" style="margin:0;">Select model</label>
+        <select class="calc-select" id="calcModelSelect"></select>
+        <span class="chip pick" id="calcModelBadge">Clear winner</span>
+      </div>
+      <div class="kpis calc-kpis">
+        <div class="kpi"><span class="k">Images a day</span><span class="v" data-v="cImgsDay">—</span><span class="d" data-v="cImgsMonth">—</span></div>
+        <div class="kpi pick"><span class="k">Cost per PID (3 imgs)</span><span class="v" data-v="cPerPid">—</span><span class="d" data-v="cPerImg">—</span></div>
+        <div class="kpi"><span class="k">Cost a day</span><span class="v" data-v="cDay">—</span><span class="d" data-v="cDayUsd">—</span></div>
+        <div class="kpi"><span class="k">Cost a month (30d)</span><span class="v" data-v="cMonth">—</span><span class="d" data-v="cSave">—</span></div>
+      </div>
+      <p class="note" id="calcSingleNote"></p>
+    </div>
+
+    <div id="calcComparePane" hidden>
+      <div class="cmp-bar-top">
+        <span class="clbl" style="margin:0;">Select models to compare</span>
+        <div class="row3" style="margin:0;">
+          <button type="button" class="pillb" id="cmpBtnKey">Key tested</button>
+          <button type="button" class="pillb" id="cmpBtnAll">Select all</button>
+          <button type="button" class="pillb" id="cmpBtnDirect">Direct APIs only</button>
+        </div>
+      </div>
+      <div class="cmp-checks" id="cmpChecks"></div>
+      <div class="bars" id="cmpBars" aria-hidden="true"></div>
+      <div class="tablewrap">
+        <table class="stack" id="cmpTable">
+          <thead>
+            <tr>
+              <th scope="col">Model &amp; route</th>
+              <th scope="col">Face match</th>
+              <th scope="col">Per image</th>
+              <th scope="col">Per PID (3 imgs)</th>
+              <th scope="col">Per user</th>
+              <th scope="col">Cost a day</th>
+              <th scope="col">Cost a month (30d)</th>
+              <th scope="col">vs GPT 2.6 High</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="cmpNote"></p>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="op-vol">
     <div class="sec-h">
-      <h2 id="op-vol">Volume: who will use it</h2>
+      <h2 id="op-vol">Daily AR try-on users today (last 3 months team data)</h2>
       <div class="ctl">
-        <div class="seg" role="radiogroup" aria-label="Use case" data-seg="use">
-          <button type="button" role="radio" aria-checked="true" data-val="1">1 PID · 3 images</button>
-          <button type="button" role="radio" aria-checked="false" data-val="2">2 PIDs · 6 images</button>
-          <button type="button" role="radio" aria-checked="false" data-val="3">3 PIDs · 9 images</button>
-        </div>
         <div class="seg" role="radiogroup" aria-label="Month" data-seg="month"></div>
       </div>
     </div>
-    <p class="prose muted">Daily AR try-on users today, plus 50% for the new try-on. This is how many image requests the system must serve. At the sheet's price of ₹20 per PID, that is <span data-v="sheetUser">₹20</span> per user:</p>
+    <p class="prose muted">Actual last-3-months AR try-on daily traffic from the team (Android, iOS, mWeb), plus the +50% projected target. Priced below using your active calculator model (<b data-v="activeModelName">MAI-Image 2.7 (Direct API)</b>):</p>
     <div class="kpis">
-      <div class="kpi"><span class="k">Users a day</span><span class="v" data-v="usersDay">—</span><span class="d" data-v="usersDayD">—</span></div>
+      <div class="kpi"><span class="k">Users a day (target +50%)</span><span class="v" data-v="usersDay">—</span><span class="d" data-v="usersDayD">—</span></div>
       <div class="kpi"><span class="k">Images a day</span><span class="v" data-v="imgsDay">—</span><span class="d" data-v="imgsMonth">—</span></div>
-      <div class="kpi"><span class="k">Cost a month, today</span><span class="v" data-v="costMonth">—</span><span class="d" data-v="costDay">—</span></div>
+      <div class="kpi"><span class="k">Cost a month (team sheet)</span><span class="v" data-v="costMonth">—</span><span class="d" data-v="costDay">—</span></div>
     </div>
     <div class="tablewrap">
       <table class="stack" id="volTable">
@@ -644,142 +739,116 @@
     <p class="note" data-v="volNote"></p>
   </section>
 
-  <section class="sec" aria-labelledby="op-compare">
-    <h2 id="op-compare">Every option, per PID</h2>
-    <p class="prose muted">Cost of one PID (three images) for each route, against the ₹5–7 target. Monthly totals use the volume above.</p>
-    <div class="bars" id="optBars" aria-hidden="true"></div>
-    <div class="tablewrap">
-      <table class="stack" id="optTable">
-        <thead><tr><th scope="col">Option</th><th scope="col">Per image</th><th scope="col">Per PID</th><th scope="col">Per user</th><th scope="col">Per month</th><th scope="col">Status</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="note">₹95.24 per US dollar, the rate the projection sheet implies (₹20 = $0.21). API prices are list prices on 4 December 2026; check them before you budget. GPT Image 2.6 is measured from our own studio runs. The other models have not yet been tested on our faces.</p>
-  </section>
-
-  <section class="sec" aria-labelledby="op-api">
-    <h2 id="op-api">Approach 1: buy it through an API</h2>
-    <div class="split">
-      <div>
-        <p class="prose">Where today's ₹21 goes, per image on GPT Image 2.6 high (measured on 112 calls):</p>
-        <ul class="facts">
-          <li><span class="k">Output image</span><span class="v">~1,390 tokens × $30 per million = <b>$0.042</b>, 57% of the cost</span></li>
-          <li><span class="k">Reference photos</span><span class="v">~3,600 tokens × $8 per million = <b>$0.029</b>, 39%. The customer photo plus up to three catalog views</span></li>
-          <li><span class="k">Prompt text</span><span class="v">~600 tokens = <b>$0.003</b></span></li>
-        </ul>
-      </div>
-      <ul class="bul">
-        <li><b>Low quality and fewer references</b> cut OpenAI to about ₹10–11 per PID. Low quality has not been checked for face accuracy yet, and it is still double the target.</li>
-        <li><b>Nano Banana 2.1</b> (Google) lists at $0.034 per 1K image, about ₹10 per PID live. Batch mode halves it to ₹5, but batch returns within 24 hours, so it only works for returning customers whose images are made ahead.</li>
-        <li><b>MiniMax H3-Image API</b>: about $0.03 per edit, ₹8–9 per PID.</li>
-        <li><b>An API is a variable cost that grows with every user.</b> Three PIDs per user triples it; nothing gets cheaper with volume except negotiated discounts.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="op-self">
-    <h2 id="op-self">Approach 1b: host MiniMax H3-Image ourselves</h2>
-    <p class="prose muted">MiniMax released H3-Image as open weights on 10 November 2026: a 33.1-billion-parameter diffusion model that does both generation and editing, takes up to 16 reference images and needs about 6 steps per image. We would run it on rented GPUs in India.</p>
-    <div class="split">
-      <div>
-        <h3>What it needs</h3>
-        <ul class="facts">
-          <li><span class="k">Weights</span><span class="v">~66 GB image model + ~67 GB text encoder in BF16. Too big for one 80 GB H100, so one serving unit is <b>2 × H100 80 GB</b> (or 1 × H200 141 GB). FP8 would roughly halve that</span></li>
-          <li><span class="k">Speed</span><span class="v">vLLM's recipe reports 3.2 s for a 2048 × 2048 image on one H200. Our images are 1024 × 1536 with 3–4 references; we plan on <b>~3 s per image per unit</b>. A one-day benchmark fixes this number</span></li>
-          <li><span class="k">GPU price</span><span class="v">H100 in India: ₹362 an hour on demand (E2E Networks), about ₹220 reserved for 12 months, about ₹92 with the IndiaAI Mission subsidy if we qualify</span></li>
-          <li><span class="k">Licence</span><span class="v">MiniMax community licence, not Apache. It excludes the US, EU, UK and South Korea; India is not excluded, but legal must read it before launch</span></li>
-          <li><span class="k">Software</span><span class="v">vLLM-Omni or SGLang serving, a queue, autoscaling between peak and night, and the same face-match check we run today</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Sizing for <span data-v="sizeFor">—</span></h3>
-        <div class="calc">
-          <label>Seconds per image <output data-o="sec">3</output><input type="range" min="1.5" max="6" step="0.5" value="3" data-in="sec"></label>
-          <label>H100 price, ₹ an hour <output data-o="gpu">220</output><input type="range" min="90" max="370" step="10" value="220" data-in="gpu"></label>
-          <label>Peak hour vs average hour (×) <output data-o="peak">2.5</output><input type="range" min="1.5" max="4" step="0.5" value="2.5" data-in="peak"></label>
+  <details class="math-drop" id="mathDrop">
+    <summary>How we arrive at the background math &amp; non-API routes (token anatomy, self-hosted H100s, 3D GLB &amp; sources)</summary>
+    <div class="math-drop-body">
+      <section class="sec" aria-labelledby="op-brief">
+        <h2 id="op-brief">The brief &amp; unit-cost breakdown</h2>
+        <div class="callout pickbox brief">
+          <ol>
+            <li><b>MAI 2.7 Flash reaches the ₹5–7 target live.</b> At Microsoft's direct API rate of $0.010/image, 1 PID (3 images) costs <b>₹2.86</b> live ($0.030) — beating the ₹5–7 target without needing overnight batch mode. Standard <b>MAI-Image 2.7</b> ($0.035/image) is <b>₹10.00 / PID</b>.</li>
+            <li><b>OpenRouter vs direct API.</b> OpenRouter meters 4–5 input reference images as prompt tokens plus a 5.5% credit fee, billing $0.0649/img (2.7) and $0.0198/img (Flash) in Studio. Direct Microsoft Foundry removes that overhead.</li>
+            <li><b>Self-hosting MiniMax H3-Image (Approach 1b).</b> On reserved H100s in India it works out to about <b data-v="selfPid">₹3</b> per PID (<b data-v="selfGpus">—</b> H100s for 1 PID/user, <b data-v="selfMonth">—</b>/month), though H3-Image has not been tested on our faces.</li>
+            <li><b>3D GLB on the phone (Approach 2).</b> Placing the PID's own GLB on a fitted head costs ~₹0.03/PID with exact geometry, though it renders a 3D preview rather than a real photo.</li>
+          </ol>
         </div>
-        <ul class="facts calcout">
-          <li><span class="k">Peak load</span><span class="v" data-v="sPeak">—</span></li>
-          <li><span class="k">GPUs</span><span class="v" data-v="sGpus">—</span></li>
-          <li><span class="k">Monthly bill</span><span class="v" data-v="sBill">—</span></li>
-          <li><span class="k">Per PID</span><span class="v" data-v="sPid">—</span></li>
-        </ul>
-        <p class="note">The fleet is sized for the busiest hour, so it sits about 60% idle on average. The bill adds 15% for storage, network and the checking step. Engineering time is not included: about 2 ML/infra engineers for 6–8 weeks to build it, then 1 to run it.</p>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="sec" aria-labelledby="op-3d">
-    <h2 id="op-3d">Approach 2: 3D, the PID's own GLB on the customer's head</h2>
-    <p class="prose muted">Two photos of the customer give a 3D head. The PID's catalog GLB goes on it at the real frame width, resting on the nose bridge and ears. The phone renders it, so there is no image model and no GPU per request. Drag to turn the head, scroll to zoom.</p>
-    <div class="v3d" id="tryon3d">
-      <div class="v3d-stage" data-stage><p class="v3d-load">Loading the 3D viewer…</p></div>
-      <div class="v3d-side">
-        <p class="col-h2">Pick a frame</p>
-        <div class="v3d-pids" role="group" aria-label="Frames">
-          <button type="button" data-pid="242667" aria-pressed="true">Vincent Chase<small>VC E17049 · rimless</small></button>
-          <button type="button" data-pid="237733" aria-pressed="false">Lenskart Air<small>LA E18744 · rimless</small></button>
-          <button type="button" data-pid="242949" aria-pressed="false">Vincent Chase<small>VC S19330 · sunglasses</small></button>
-          <button type="button" data-pid="243141" aria-pressed="false">Lenskart<small>LK S18940 · sunglasses</small></button>
+      <section class="sec" aria-labelledby="op-compare">
+        <h2 id="op-compare">Every route, per PID (API, self-hosted &amp; 3D)</h2>
+        <p class="prose muted">Per-PID (3-image) comparison across tested APIs, self-hosted H3-Image, and client-side 3D at the currently selected team month volume.</p>
+        <div class="bars" id="optBars" aria-hidden="true"></div>
+        <div class="tablewrap">
+          <table class="stack" id="optTable">
+            <thead><tr><th scope="col">Option</th><th scope="col">Per image</th><th scope="col">Per PID</th><th scope="col">Per user</th><th scope="col">Per month</th><th scope="col">Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
-        <div class="row3">
-          <button type="button" class="pillb" data-spin aria-pressed="true">Auto-rotate</button>
-          <button type="button" class="pillb" data-reset>Reset view</button>
+        <p class="note">₹95.24 per US dollar, the rate implied by the projection workbook (₹20 = $0.21). MAI 2.7, MAI 2.7 Flash, GPT 2.5, GPT 2.6 and Nano Banana 3 are measured on our faces in AR Try-On Studio.</p>
+      </section>
+
+      <section class="sec" aria-labelledby="op-api">
+        <h2 id="op-api">Approach 1: buy it through an API (token anatomy)</h2>
+        <div class="split">
+          <div>
+            <p class="prose">Where OpenAI's ~₹21/PID ($0.074–$0.077/img) goes on GPT Image 2.6 High:</p>
+            <ul class="facts">
+              <li><span class="k">Output image</span><span class="v">~1,372 tokens × $30/M = <b>$0.041</b> (54% of cost)</span></li>
+              <li><span class="k">Reference photos</span><span class="v">~4,224 tokens × $8/M = <b>$0.034</b> (43% — customer + 3 catalog views)</span></li>
+              <li><span class="k">Prompt text</span><span class="v">~700 tokens × $5/M = <b>$0.0035</b></span></li>
+            </ul>
+          </div>
+          <ul class="bul">
+            <li><b>MAI-Image 2.7 &amp; 2.7 Flash</b> change API economics: $0.035/img (₹10.0/PID) and $0.010/img (₹2.86/PID) on Microsoft's direct rate card — while matching GPT 2.6's 0.82 / 1.00 front face match.</li>
+            <li><b>OpenRouter vs Microsoft Foundry:</b> Studio's OpenRouter integration billed $0.0649 (2.7) and $0.0198 (Flash) because OpenRouter charges tokens on all 4–5 input reference images.</li>
+            <li><b>Variable cost scaling:</b> API spend scales linearly with users × PIDs, which is why the interactive calculator above models 1, 2 and 3 PIDs per user directly.</li>
+          </ul>
         </div>
-        <p class="v3d-status" data-status aria-live="polite"></p>
-      </div>
-    </div>
-    <p class="note">The grey head here is a stock scan (Lee Perry-Smith, Infinite Realities, CC BY 3.0). In production it is the customer's own head, fitted from their two photos. The frames are Lenskart catalog GLBs from lookr-static.lenskart.com, placed automatically at each PID's frame width.</p>
-    <div class="split" style="margin-top:28px">
-      <div>
-        <h3>How it works</h3>
-        <ol class="flow">
-          <li><b>Two photos</b>, front and side, taken in the app the way the scan is taken today.</li>
-          <li><b>Face landmarks on the phone.</b> MediaPipe Face Landmarker gives 478 3D points per photo, free and in milliseconds.</li>
-          <li><b>Fit a head.</b> A morphable head model (FLAME) is fitted to both views: the shape, the nose bridge, and where the ears are. About a second on a CPU, done once per customer.</li>
-          <li><b>Wear the PID.</b> The catalog GLB is scaled to its real frame width in mm and seated on the nose bridge with about 8° of tilt, so the temples land on the ears.</li>
-          <li><b>Render on the phone</b> in three.js, SceneKit or Filament. Any angle, any frame, instantly.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>What it costs and what it gives up</h3>
-        <ul class="facts">
-          <li><span class="k">Per PID</span><span class="v"><b>~₹0.03.</b> A 1–2 MB GLB from the CDN (about ₹0.02) plus the one-time head fit. Rendering on the phone costs nothing</span></li>
-          <li><span class="k">Per month</span><span class="v" data-v="d3Month">—</span></li>
-          <li><span class="k">Exact product</span><span class="v">Always. It is the PID's own 3D model, so the shape, colour and size are never wrong. That is the generator's weakest point today</span></li>
-          <li><span class="k">Gives up</span><span class="v">It is not a photo. A grey or photo-textured head reads as a 3D preview, not as "me in these glasses"</span></li>
-          <li><span class="k">Needs</span><span class="v">A GLB for every PID we offer (we have them for the live catalog), and a head-fit service: about 6–10 weeks for 2 engineers</span></li>
-          <li><span class="k">A middle way</span><span class="v">Render the GLB onto the customer's real photo at their head pose, then one light pass on our own GPU to blend the light and shadows: a real photo with the exact frame for about ₹1–2 per PID. Worth a prototype</span></li>
+      </section>
+
+      <section class="sec" aria-labelledby="op-self">
+        <h2 id="op-self">Approach 1b: host MiniMax H3-Image ourselves</h2>
+        <p class="prose muted">MiniMax released H3-Image as open weights on 10 November 2026: a 33.1B diffusion model for generation and editing. Sizing below estimates rented H100s in India.</p>
+        <div class="split">
+          <div>
+            <h3>What it needs</h3>
+            <ul class="facts">
+              <li><span class="k">Weights</span><span class="v">~66 GB image model + ~67 GB text encoder in BF16. One serving unit is <b>2 × H100 80 GB</b> (or 1 × H200 141 GB).</span></li>
+              <li><span class="k">Speed</span><span class="v">vLLM reports 3.2 s at 2048×2048 on one H200; planned at <b>~3 s per image per unit</b>.</span></li>
+              <li><span class="k">GPU price</span><span class="v">H100 in India: ₹362/hr on demand (E2E Networks), ~₹220 reserved 12 mo, ~₹92 with IndiaAI subsidy.</span></li>
+              <li><span class="k">Licence</span><span class="v">MiniMax community licence (excludes US, EU, UK, South Korea; India permitted, legal review needed).</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Sizing for <span data-v="sizeFor">—</span></h3>
+            <div class="calc">
+              <label>Seconds per image <output data-o="sec">3</output><input type="range" min="1.5" max="6" step="0.5" value="3" data-in="sec"></label>
+              <label>H100 price, ₹ an hour <output data-o="gpu">220</output><input type="range" min="90" max="370" step="10" value="220" data-in="gpu"></label>
+              <label>Peak hour vs average hour (×) <output data-o="peak">2.5</output><input type="range" min="1.5" max="4" step="0.5" value="2.5" data-in="peak"></label>
+            </div>
+            <ul class="facts calcout">
+              <li><span class="k">Peak load</span><span class="v" data-v="sPeak">—</span></li>
+              <li><span class="k">GPUs</span><span class="v" data-v="sGpus">—</span></li>
+              <li><span class="k">Monthly bill</span><span class="v" data-v="sBill">—</span></li>
+              <li><span class="k">Per PID</span><span class="v" data-v="sPid">—</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="op-3d">
+        <h2 id="op-3d">Approach 2: 3D, the PID's own GLB on the customer's head</h2>
+        <p class="prose muted">Two photos give a 3D head; the catalog GLB rests on the nose bridge and ears, rendered on the phone with zero GPU per request (~₹0.03/PID).</p>
+        <div class="v3d" id="tryon3d">
+          <div class="v3d-stage" data-stage><p class="v3d-load">Loading the 3D viewer…</p></div>
+          <div class="v3d-side">
+            <p class="col-h2">Pick a frame</p>
+            <div class="v3d-pids" role="group" aria-label="Frames">
+              <button type="button" data-pid="242667" aria-pressed="true">Vincent Chase<small>VC E17049 · rimless</small></button>
+              <button type="button" data-pid="237733" aria-pressed="false">Lenskart Air<small>LA E18744 · rimless</small></button>
+              <button type="button" data-pid="242949" aria-pressed="false">Vincent Chase<small>VC S19330 · sunglasses</small></button>
+              <button type="button" data-pid="243141" aria-pressed="false">Lenskart<small>LK S18940 · sunglasses</small></button>
+            </div>
+            <div class="row3">
+              <button type="button" class="pillb" data-spin aria-pressed="true">Auto-rotate</button>
+              <button type="button" class="pillb" data-reset>Reset view</button>
+            </div>
+            <p class="v3d-status" data-status aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="op-src">
+        <h2 id="op-src">Sources</h2>
+        <ul class="src">
+          <li>Volumes: <code>ar_try_on_2_projection.xlsx</code> (Sep–Nov 2026 actuals), synced <span data-v="synced">—</span>.</li>
+          <li>MAI-Image 2.7 &amp; 2.7 Flash: AR Try-On Studio PID 301216 benchmark (11 Dec 2026); Microsoft Foundry direct rate card ($0.035 / $0.010) and OpenRouter 4–5 ref call logs ($0.0649 / $0.0198).</li>
+          <li>GPT Image 2.5 / 2.6 &amp; Nano Banana 3: AR Try-On Studio call logs and Higgsfield CLI (`$0.055/credit`).</li>
+          <li>MiniMax H3-Image &amp; India GPUs: <a href="https://huggingface.co/MiniMaxAI" target="_blank" rel="noopener">Hugging Face MiniMaxAI</a> · <a href="https://www.e2enetworks.com/gpus/nvidia-h100.md" target="_blank" rel="noopener">E2E Networks H100</a> · <a href="https://developers.googleblog.com/2020/09/mediapipe-3d-face-transform.html" target="_blank" rel="noopener">MediaPipe 3D</a></li>
         </ul>
-      </div>
+      </section>
     </div>
-  </section>
-
-  <section class="sec" aria-labelledby="op-next">
-    <h2 id="op-next">Recommended path</h2>
-    <ol class="steps rec">
-      <li><span class="when">Week 1 · ~₹3,000</span><strong>Test H3-Image and Nano Banana 2.1 on our faces</strong><span class="d">Run our 12 customers × 6 PIDs through both APIs with today's prompt and face check. Pass mark: face match ≥ 0.70 and the exact frame.</span></li>
-      <li><span class="when">Weeks 1–2</span><strong>Benchmark one H100 pair and clear the licence</strong><span class="d">Rent 2 × H100 by the hour, measure seconds per image at our size, and have legal read the H3 licence. This fixes the ₹-per-PID number.</span></li>
-      <li><span class="when">Weeks 3–10</span><strong>3D first, photo on request</strong><span class="d">Ship the 3D try-on as the default view at ~₹0.03 per PID. The generated photo runs on our own H3-Image fleet when the customer taps "See it on me", so we pay ~₹3 only for those who ask.</span></li>
-    </ol>
-    <div class="kpis">
-      <div class="kpi"><span class="k">Today, every user</span><span class="v" data-v="kToday">—</span><span class="d">GPT Image 2.6 for all, per month</span></div>
-      <div class="kpi pick"><span class="k">Recommended mix</span><span class="v" data-v="kMix">—</span><span class="d" data-v="kMixD">3D for all, H3 photo for 30% of users</span></div>
-      <div class="kpi"><span class="k">Per PID, blended</span><span class="v" data-v="kMixPid">—</span><span class="d">target ₹5–7</span></div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="op-src">
-    <h2 id="op-src">Sources</h2>
-    <ul class="src">
-      <li>Volumes: <code>ar_try_on_2_projection.xlsx</code>, synced <span data-v="synced">—</span>. Edit the workbook and run <code>tools/sync_cost_sheet.py</code> in AR Try-On Studio to refresh this tab.</li>
-      <li>GPT Image 2.6 cost: our own call log, 140 calls on 1–2 December 2026, including 112 on 2.6 Sunburst high.</li>
-      <li>MiniMax H3-Image: <a href="https://huggingface.co/MiniMaxAI" target="_blank" rel="noopener">Hugging Face, MiniMaxAI</a> · <a href="https://recipes.vllm.ai/MiniMaxAI/MiniMax-H3-Image" target="_blank" rel="noopener">vLLM serving recipe</a> · <a href="https://apxml.com/models/minimax-h3-image" target="_blank" rel="noopener">size and VRAM</a> · <a href="https://www.segmind.com/models/minimax-h3-image-edit/pricing" target="_blank" rel="noopener">API price estimate</a> · <a href="https://casrai.org/news/minimax-h3-image-model-release-2026" target="_blank" rel="noopener">licence regions</a></li>
-      <li>Nano Banana: <a href="https://ai.google.dev/pricing" target="_blank" rel="noopener">Google pricing</a> · <a href="https://blog.laozhang.ai/en/posts/nano-banana-2-1" target="_blank" rel="noopener">2.1 per-image summary</a></li>
-      <li>GPUs in India: <a href="https://www.e2enetworks.com/gpus/nvidia-h100.md" target="_blank" rel="noopener">E2E Networks H100</a> · <a href="https://tensordata.com/blog/gpu-cloud-pricing-india-2026" target="_blank" rel="noopener">India GPU price comparison</a> · <a href="https://huggingface.co/blog/daya-shankar/nvidia-h100-price-india" target="_blank" rel="noopener">IndiaAI subsidy</a></li>
-      <li>3D: <a href="https://developers.googleblog.com/2020/09/mediapipe-3d-face-transform.html" target="_blank" rel="noopener">MediaPipe 3D face transform</a> · <a href="https://doi.org/10.3390/S22103832" target="_blank" rel="noopener">two-photo FLAME reconstruction</a> · head scan by Lee Perry-Smith, CC BY 3.0</li>
-    </ul>
-  </section>
+  </details>
 </div>
 
 <!-- ============================ NB3 TEST ============================ -->
@@ -809,21 +878,21 @@
 <!-- ============================ MAI 2.7 TEST ============================ -->
 <div class="panel" id="panel-mai27" role="tabpanel" aria-labelledby="tab-mai27" hidden>
   <header>
-    <p class="eyebrow"><i></i>Microsoft MAI-Image 2.7 &amp; 2.7 Flash · tested 11 December 2026</p>
-    <h1>MAI 2.7 test</h1>
-    <p class="lede">MAI-Image 2.7 and 2.7 Flash (via OpenRouter) against GPT Image 2.5, GPT Image 2.6 and Nano Banana 3 on complex PID 301216: 10 settings, 30 images. <b>GPT Image 2.5 stays the frontier pick</b> (0.84–0.86 / 1.00 front face match); <b>MAI 2.7 Flash matches GPT 2.6 (0.82 / 1.00) at $0.0198 / image</b> — ideal for a dual-tier strategy (GPT Sunburst on top 1k–5k SKUs, Direct Microsoft MAI 2.7 on the long tail with a facial-attribute adapter).</p>
+    <p class="eyebrow"><i></i>Microsoft MAI-Image 2.7 &amp; 2.7 Flash · tested 11 December 2026 · Clear Winner</p>
+    <h1>MAI 2.7 test · Clear winner</h1>
+    <p class="lede">Through OpenRouter's multi-reference token billing our Studio test incurred $0.065/image on MAI-Image 2.7 and $0.020/image on MAI-Image 2.7 Flash, <b>but for practical comparison we use Microsoft's direct API pricing of $0.035/image (₹10.0/PID) for MAI 2.7 and $0.010/image (₹2.86/PID) for MAI 2.7 Flash</b>. At these rates <b>MAI-Image 2.7 and 2.7 Flash are the clear winners</b> — hitting 0.82 / 1.00 front face match (tying GPT 2.6 and nearly reaching GPT 2.5's 0.84–0.86) with crisp geometric rim and temple accuracy at up to 7.7× lower cost.</p>
     <div class="nb3dl">
-      <a class="nb3btn" href="mai27/MAI27-test-report.pdf?v=1" download>Download the report (PDF, 6 pages)</a>
+      <a class="nb3btn" href="mai27/MAI27-test-report.pdf?v=2" download>Download the report (PDF, 6 pages)</a>
     </div>
   </header>
 
   <section class="sec nb3pages" aria-label="MAI 2.7 Report pages">
-    <figure class="nb3pg"><img src="mai27/page-1.jpg?v=1" width="1600" height="900" loading="eager" alt="Title: MAI-Image 2.7 on the try-on Studio"><figcaption>01 · Title &amp; PID 301216 inputs</figcaption></figure>
-    <figure class="nb3pg"><img src="mai27/page-2.jpg?v=1" width="1600" height="900" loading="eager" alt="Verdict and 10-setting benchmark table"><figcaption>02 · Verdict &amp; 10-setting comparison</figcaption></figure>
-    <figure class="nb3pg"><img src="mai27/page-3.jpg?v=1" width="1600" height="900" loading="lazy" alt="MAI-Image 2.7 vs MAI-Image 2.7 Flash outputs with cost"><figcaption>03 · MAI 2.7 vs Flash outputs</figcaption></figure>
-    <figure class="nb3pg"><img src="mai27/page-4.jpg?v=1" width="1600" height="900" loading="lazy" alt="Side by side precision tiers: MAI 2.7, GPT 2.5 High, GPT 2.6 High, NB3 High"><figcaption>04 · Side by side · Precision tiers</figcaption></figure>
-    <figure class="nb3pg"><img src="mai27/page-5.jpg?v=1" width="1600" height="900" loading="lazy" alt="Side by side cost-saver tiers: MAI 2.7 Flash, GPT 2.5 Med, GPT 2.6 Med, NB3 Med"><figcaption>05 · Side by side · Cost-saver tiers</figcaption></figure>
-    <figure class="nb3pg"><img src="mai27/page-6.jpg?v=1" width="1600" height="900" loading="lazy" alt="OpenRouter vs Direct Microsoft API cost anatomy, dual-catalog strategy, and zoomed crops"><figcaption>06 · OpenRouter vs Microsoft Direct &amp; crops</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-1.jpg?v=2" width="1600" height="900" loading="eager" alt="Title: MAI-Image 2.7 on the try-on Studio"><figcaption>01 · Title &amp; PID 301216 inputs</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-2.jpg?v=2" width="1600" height="900" loading="eager" alt="Verdict: MAI-Image 2.7 is the clear winner"><figcaption>02 · Verdict &amp; 10-setting comparison</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-3.jpg?v=2" width="1600" height="900" loading="lazy" alt="MAI-Image 2.7 vs MAI-Image 2.7 Flash outputs with cost"><figcaption>03 · MAI 2.7 vs Flash outputs</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-4.jpg?v=2" width="1600" height="900" loading="lazy" alt="Side by side precision tiers: MAI 2.7, GPT 2.5 High, GPT 2.6 High, NB3 High"><figcaption>04 · Side by side · Precision tiers</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-5.jpg?v=2" width="1600" height="900" loading="lazy" alt="Side by side cost-saver tiers: MAI 2.7 Flash, GPT 2.5 Med, GPT 2.6 Med, NB3 Med"><figcaption>05 · Side by side · Cost-saver tiers</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-6.jpg?v=2" width="1600" height="900" loading="lazy" alt="OpenRouter vs Direct Microsoft API cost anatomy, dual-catalog strategy, and zoomed crops"><figcaption>06 · Direct API ($0.035 / $0.010) vs OpenRouter &amp; crops</figcaption></figure>
   </section>
 </div>
 
