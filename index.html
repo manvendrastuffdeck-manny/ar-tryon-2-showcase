@@ -326,6 +326,7 @@
       <button type="button" role="tab" id="tab-cost" class="tab" aria-selected="false" aria-controls="panel-cost" tabindex="-1" data-tab="cost">Scale &amp; cost</button>
       <button type="button" role="tab" id="tab-options" class="tab" aria-selected="false" aria-controls="panel-options" tabindex="-1" data-tab="options">Cost options</button>
       <button type="button" role="tab" id="tab-nb3" class="tab" aria-selected="false" aria-controls="panel-nb3" tabindex="-1" data-tab="nb3">NB3 test</button>
+      <button type="button" role="tab" id="tab-mai27" class="tab" aria-selected="false" aria-controls="panel-mai27" tabindex="-1" data-tab="mai27">MAI 2.7 test</button>
     </div>
   </div>
 
@@ -805,6 +806,27 @@
   </section>
 </div>
 
+<!-- ============================ MAI 2.7 TEST ============================ -->
+<div class="panel" id="panel-mai27" role="tabpanel" aria-labelledby="tab-mai27" hidden>
+  <header>
+    <p class="eyebrow"><i></i>Microsoft MAI-Image 2.7 &amp; 2.7 Flash · tested 11 December 2026</p>
+    <h1>MAI 2.7 test</h1>
+    <p class="lede">MAI-Image 2.7 and 2.7 Flash (via OpenRouter) against GPT Image 2.5, GPT Image 2.6 and Nano Banana 3 on complex PID 301216: 10 settings, 30 images. <b>GPT Image 2.5 stays the frontier pick</b> (0.84–0.86 / 1.00 front face match); <b>MAI 2.7 Flash matches GPT 2.6 (0.82 / 1.00) at $0.0198 / image</b> — ideal for a dual-tier strategy (GPT Sunburst on top 1k–5k SKUs, Direct Microsoft MAI 2.7 on the long tail with a facial-attribute adapter).</p>
+    <div class="nb3dl">
+      <a class="nb3btn" href="mai27/MAI27-test-report.pdf?v=1" download>Download the report (PDF, 6 pages)</a>
+    </div>
+  </header>
+
+  <section class="sec nb3pages" aria-label="MAI 2.7 Report pages">
+    <figure class="nb3pg"><img src="mai27/page-1.jpg?v=1" width="1600" height="900" loading="eager" alt="Title: MAI-Image 2.7 on the try-on Studio"><figcaption>01 · Title &amp; PID 301216 inputs</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-2.jpg?v=1" width="1600" height="900" loading="eager" alt="Verdict and 10-setting benchmark table"><figcaption>02 · Verdict &amp; 10-setting comparison</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-3.jpg?v=1" width="1600" height="900" loading="lazy" alt="MAI-Image 2.7 vs MAI-Image 2.7 Flash outputs with cost"><figcaption>03 · MAI 2.7 vs Flash outputs</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-4.jpg?v=1" width="1600" height="900" loading="lazy" alt="Side by side precision tiers: MAI 2.7, GPT 2.5 High, GPT 2.6 High, NB3 High"><figcaption>04 · Side by side · Precision tiers</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-5.jpg?v=1" width="1600" height="900" loading="lazy" alt="Side by side cost-saver tiers: MAI 2.7 Flash, GPT 2.5 Med, GPT 2.6 Med, NB3 Med"><figcaption>05 · Side by side · Cost-saver tiers</figcaption></figure>
+    <figure class="nb3pg"><img src="mai27/page-6.jpg?v=1" width="1600" height="900" loading="lazy" alt="OpenRouter vs Direct Microsoft API cost anatomy, dual-catalog strategy, and zoomed crops"><figcaption>06 · OpenRouter vs Microsoft Direct &amp; crops</figcaption></figure>
+  </section>
+</div>
+
 <p class="foot">Lenskart · AR Try-On 2.0 · internal showcase · test results from 11 to 12 November 2026 · working numbers, subject to change.</p>
 </div>
 
@@ -981,7 +1003,7 @@
   });
 
   /* ---------- tabs ---------- */
-  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3"];
+  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
   var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
