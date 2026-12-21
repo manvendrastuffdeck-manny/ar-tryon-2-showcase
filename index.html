@@ -344,6 +344,22 @@
   .nb3link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border: 1px solid var(--line); border-radius: 12px; }
   .nb3link p { margin: 0; font-size: 17px; font-weight: 600; }
   .nb3pg figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  /* muse tab */
+  .kpis.kpis4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mrun { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 18px 22px; align-items: start; margin-top: 22px; }
+  .mrun + .mrun { margin-top: 40px; }
+  .mrun .col-h2 { grid-column: 1 / -1; margin: 0; }
+  .mins { display: grid; gap: 8px; align-content: start; }
+  .mins button, .mouts .ph { cursor: zoom-in; }
+  .mins button { appearance: none; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--soft); display: block; width: 100%; }
+  .mins img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 663; object-fit: cover; }
+  .mins p { margin: 0; font: 400 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ph.r23 { aspect-ratio: 2 / 3; }
+  .mlab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
+  @media (max-width: 1100px) { .kpis.kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
+  @media (max-width: 820px) { .mrun { grid-template-columns: minmax(0, 1fr); } .mins { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mins p { grid-column: 1 / -1; } .mlab { grid-template-columns: minmax(0, 1fr); } .kpis.kpis4 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .mouts { gap: 8px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -360,6 +376,7 @@
       <button type="button" role="tab" id="tab-options" class="tab" aria-selected="false" aria-controls="panel-options" tabindex="-1" data-tab="options">Cost options</button>
       <button type="button" role="tab" id="tab-nb3" class="tab" aria-selected="false" aria-controls="panel-nb3" tabindex="-1" data-tab="nb3">NB3 test</button>
       <button type="button" role="tab" id="tab-mai27" class="tab" aria-selected="false" aria-controls="panel-mai27" tabindex="-1" data-tab="mai27">MAI 2.7 test</button>
+      <button type="button" role="tab" id="tab-muse" class="tab" aria-selected="false" aria-controls="panel-muse" tabindex="-1" data-tab="muse">Muse test</button>
     </div>
   </div>
 
@@ -896,6 +913,134 @@
   </section>
 </div>
 
+<div class="panel" id="panel-muse" role="tabpanel" aria-labelledby="tab-muse" hidden>
+  <header>
+    <p class="eyebrow"><i></i>Meta Muse Image 2 &amp; Muse Image 1 · tested 18 December 2026 · for testing, not customers</p>
+    <h1>Muse test · Cheapest and fastest, but the face is retouched</h1>
+    <p class="lede">Muse Image 2 makes a picture in <b>8–15 seconds</b> for a flat <b>$0.01</b>, so a three-shot PID costs $0.03 (₹2.86), the same as MAI 2.7 Flash on Microsoft's direct price. It keeps the frame well: rim, lens tint and temple came out right in every run. It changes the face, though. Skin comes out smoothed, hair fuller and neater, and on some side shots the hairline moves. On our strict Real-Me score Muse 2 lands at <b>0.41–0.65</b>, against <b>0.77</b> for MAI 2.7 on the same face and the same PID. <b>MAI-Image 2.7 stays the recommended model.</b> Muse is wired into the app repo as an option for testing.</p>
+    <div class="nb3dl">
+      <a class="nb3btn" href="https://github.com/manvendrastuffdeck-manny/ar-imac2.5" target="_blank" rel="noopener">AR-iMac 2.5 repo (Muse backend)</a>
+      <a class="nb3btn ghost" href="#mai27">Compare with the MAI 2.7 test</a>
+    </div>
+  </header>
+
+  <section class="sec" aria-label="Muse at a glance">
+    <div class="kpis kpis4">
+      <div class="kpi pick"><span class="k">Cost per picture</span><span class="v">$0.01</span><span class="d">Flat for Muse 2 and Muse 1. Input images and failed calls are not billed. $0.03 for a 3-shot PID.</span></div>
+      <div class="kpi pick"><span class="k">Time per picture</span><span class="v">8–15 s</span><span class="d">Muse Image 2, with all three shots running in parallel: about 11 s for the whole PID. Muse Image 1 takes 26–39 s.</span></div>
+      <div class="kpi"><span class="k">Real-Me (face kept)</span><span class="v">0.41–0.65</span><span class="d">Average of left, front and right over 4 Muse 2 runs. MAI 2.7 scored 0.77 on the same face and PID.</span></div>
+      <div class="kpi"><span class="k">Frame accuracy</span><span class="v">Clean</span><span class="d">Rim, tint and temple looked right in all 6 runs (checked by eye). The product is not where Muse fails.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="callout">
+      <p><b>Verdict (18 Dec):</b> cheap and fast, but the face quality is poor: the skin is over-polished and the hair is restyled. It is behind MAI 2.7 and behind the open-source models we run on our own GPU (not a like-for-like test). It ships in <a href="https://github.com/manvendrastuffdeck-manny/ar-imac2.5" target="_blank" rel="noopener">AR-iMac 2.5</a> as <code>TryOnConfig.backend = .muse2</code> so the app can try it on a phone. MAI 2.7 stays the default.</p>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="m-h2h">
+    <div class="chapter-h"><span class="fnum">01</span><h2>Same face, same PID: Muse Image 2 against MAI-Image 2.7</h2></div>
+    <p class="story">Meller NAYAH olive-green polarised sunglasses (PID 238655), the same three customer photos and the same Studio prompt at 1024 × 1536. Muse finished the PID in 11 s for $0.03. MAI took 38 s and cost $0.20 through OpenRouter ($0.105 on Microsoft's direct price). The frame is right in both. Muse smooths the skin and the right-side shot drifts (Real-Me 0.36, hair part 0.10); MAI stays closer to the real face, front 0.90.</p>
+    <div data-muse="h2h"></div>
+  </section>
+
+  <section class="sec chapter" id="m-runs">
+    <div class="chapter-h"><span class="fnum">02</span><h2>More Muse Image 2 runs from the Studio</h2></div>
+    <p class="story">Two more PIDs, each from three store-style customer photos. Each row shows the three customer photos, then the three Muse pictures with their Real-Me score.</p>
+    <div data-muse="runs"></div>
+  </section>
+
+  <section class="sec chapter" id="m-v1">
+    <div class="chapter-h"><span class="fnum">03</span><h2>Muse Image 2 against Muse Image 1</h2></div>
+    <p class="story">Vincent Chase VC Sun Metal aviator (PID 147043), same customer. Muse Image 1 is about 3× slower (26–39 s) and picks its own resolution (1280 × 1920) instead of the size we ask for. Its face is a little closer (0.47 against 0.41), but both add volume to the hair, and the hair part of the score falls to 0.04–0.07 on Muse 2's side shots. These two runs were scored with the vision judge on, which makes them stricter than the rows above.</p>
+    <div data-muse="v1"></div>
+  </section>
+
+  <section class="sec chapter" id="m-lab">
+    <div class="chapter-h"><span class="fnum">04</span><h2>Prompt lab: wording does not fix the retouching</h2></div>
+    <p class="story">Same PID (147043), two testers, three shots each, 42 calls in all. We tried five prompt variants against the Studio's own prompt. None beat it. Adding "keep the hairline, no retouching" lines made Muse groom <i>more</i>. Muse's API has no setting for skin, beautification or edit strength.</p>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Variant</th><th scope="col">What changed</th><th scope="col">Tester A · ArcFace</th><th scope="col">Tester B · ArcFace</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr class="best"><th scope="row">Base</th><td data-label="What changed">The Studio's own prompt, unchanged</td><td class="n" data-label="Tester A">0.67 · 0.67</td><td class="n" data-label="Tester B">0.72 · 0.71</td><td data-label="Result"><span class="chip pick">best, kept</span></td></tr>
+          <tr><th scope="row">Lock</th><td data-label="What changed">Stricter identity lock: keep hairline and skin, no retouching</td><td class="n" data-label="Tester A">0.64</td><td class="n" data-label="Tester B">0.70</td><td data-label="Result"><span class="chip warn">worse; groomed more</span></td></tr>
+          <tr><th scope="row">Edit</th><td data-label="What changed">"Edit Image 1: put this eyewear on…" framing (the fix that worked for NB3)</td><td class="n" data-label="Tester A">0.60</td><td class="n" data-label="Tester B">0.62</td><td data-label="Result"><span class="chip bad">worst</span></td></tr>
+          <tr><th scope="row">Short</th><td data-label="What changed">Short prompt: "change only four things"</td><td class="n" data-label="Tester A">0.60</td><td class="n" data-label="Tester B">0.64</td><td data-label="Result"><span class="chip warn">worse</span></td></tr>
+          <tr><th scope="row">Short + low</th><td data-label="What changed">Short prompt with <code>reasoning_strength: low</code></td><td class="n" data-label="Tester A">0.60</td><td class="n" data-label="Tester B">0.64</td><td data-label="Result"><span class="chip warn">worse</span></td></tr>
+          <tr><th scope="row">Base + low</th><td data-label="What changed">Studio prompt with <code>reasoning_strength: low</code></td><td class="n" data-label="Tester A">0.63</td><td class="n" data-label="Tester B">0.69</td><td data-label="Result"><span class="chip warn">slightly worse</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ArcFace face match, average of left, front and right; "Base" ran in both rounds. Call-to-call variation on the same input is about ±0.04, so gaps under 0.04 are noise. A separate vision-model review (GPT-6.3 Astra) also rated a Muse-specific prompt below the Studio prompt (4.5 against 4.67 out of 10).</p>
+    <div data-muse="lab"></div>
+  </section>
+
+  <section class="sec chapter" id="m-score">
+    <div class="chapter-h"><span class="fnum">05</span><h2>Why a stricter score: Real-Me</h2></div>
+    <p class="story">ArcFace gave these Muse pictures 0.67–0.72, which reads as a good match, but a person rates them about 0.3–0.4 because the face looks retouched. A face-recognition model is trained to ignore retouching, so we built <b>Real-Me</b>. It compares each output with the customer's own photo at the same pose and takes the geometric mean of the parts, so one weak part pulls the whole score down.</p>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Part</th><th scope="col">What it measures</th><th scope="col">Scale, 0 → 1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Identity</th><td data-label="Measures">ArcFace cosine against the front photo</td><td data-label="Scale">0.40 → 0, 0.85 → 1</td></tr>
+          <tr><th scope="row">Skin</th><td data-label="Measures">Fine skin detail (pores, texture) inside the face-skin mask, compared with the photo</td><td data-label="Scale">Output ÷ photo, capped at 1; an airbrushed copy scores about 0.6</td></tr>
+          <tr><th scope="row">Hair</th><td data-label="Measures">Forehead height (brows to hairline) and hair height above the hairline</td><td data-label="Scale">Falls fast once the hairline or volume moves</td></tr>
+          <tr><th scope="row">Shape</th><td data-label="Measures">8 face ratios (cheek, jaw, eyes, nose, mouth, lips, chin), front shot only</td><td data-label="Scale">Mean ratio error under 0.02 = 1</td></tr>
+          <tr><th scope="row">Judge (optional)</th><td data-label="Measures">A vision model asked "is this an unedited photo of this person?"</td><td data-label="Scale">4/10 → 0, 10/10 → 1 (about $0.02–0.03 a picture)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Calibration: the customer's own photo scores 1.0, an airbrushed copy 0.87 and a different person 0.15. It rests on one human-rated anchor so far, so ratings of about six more pictures are needed. Real-Me runs on our test bench only; it is not part of the app.</p>
+
+    <h3 style="margin-top:36px">Every scored run</h3>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Model</th><th scope="col">PID</th><th scope="col">Real-Me L · F · R</th><th scope="col">Average</th><th scope="col">Time / picture</th><th scope="col">Cost / PID</th></tr></thead>
+        <tbody>
+          <tr class="best"><th scope="row">MAI-Image 2.7</th><td data-label="PID">238655</td><td class="n" data-label="L · F · R">0.67 · 0.90 · 0.73</td><td class="n" data-label="Average"><b>0.77</b></td><td class="n" data-label="Time">34–38 s</td><td class="n" data-label="Cost">$0.20 (OpenRouter)</td></tr>
+          <tr><th scope="row">Muse Image 2</th><td data-label="PID">256691</td><td class="n" data-label="L · F · R">0.42 · 0.63 · 0.90</td><td class="n" data-label="Average">0.65</td><td class="n" data-label="Time">9–12 s</td><td class="n" data-label="Cost">$0.03</td></tr>
+          <tr><th scope="row">Muse Image 2</th><td data-label="PID">238655</td><td class="n" data-label="L · F · R">0.74 · 0.80 · 0.36</td><td class="n" data-label="Average">0.64</td><td class="n" data-label="Time">8–11 s</td><td class="n" data-label="Cost">$0.03</td></tr>
+          <tr><th scope="row">Muse Image 2</th><td data-label="PID">235441</td><td class="n" data-label="L · F · R">0.52 · 0.66 · 0.68</td><td class="n" data-label="Average">0.62</td><td class="n" data-label="Time">9–11 s</td><td class="n" data-label="Cost">$0.03</td></tr>
+          <tr><th scope="row">GPT Image 2.6 high</th><td data-label="PID">208956</td><td class="n" data-label="L · F · R">0.46 · 0.71 · 0.66</td><td class="n" data-label="Average">0.61</td><td class="n" data-label="Time">28–29 s</td><td class="n" data-label="Cost">$0.24</td></tr>
+          <tr><th scope="row">GPT Image 2.6 high</th><td data-label="PID">256691</td><td class="n" data-label="L · F · R">0.54 · 0.47 · 0.55</td><td class="n" data-label="Average">0.52</td><td class="n" data-label="Time">27–29 s</td><td class="n" data-label="Cost">$0.25</td></tr>
+          <tr><th scope="row">Muse Image 1 · judge on</th><td data-label="PID">147043</td><td class="n" data-label="L · F · R">0.39 · 0.51 · 0.49</td><td class="n" data-label="Average">0.47</td><td class="n" data-label="Time">26–39 s</td><td class="n" data-label="Cost">$0.03</td></tr>
+          <tr><th scope="row">Muse Image 2 · judge on</th><td data-label="PID">147043</td><td class="n" data-label="L · F · R">0.33 · 0.58 · 0.32</td><td class="n" data-label="Average">0.41</td><td class="n" data-label="Time">12–15 s</td><td class="n" data-label="Cost">$0.03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Small sample: one test bench, a few testers, mostly a different PID per run. The two "judge on" rows include the vision-model judge, which is stricter, so they are not directly comparable with the rest. These are early numbers, not a benchmark.</p>
+  </section>
+
+  <section class="sec chapter" id="m-found">
+    <div class="chapter-h"><span class="fnum">06</span><h2>What we discovered</h2></div>
+    <ol class="req">
+      <li><span class="i">01</span><div><b>The frame is right, the face is not</b><span class="d">Rim shape, lens tint and temple arm looked right against the catalogue in every run. The failure is all on the face: more even skin, fuller and neater hair, and cheeks and jaw "slightly slimmed and refined" (the judge's own words).</span></div><span class="chip warn">face</span></li>
+      <li><span class="i">02</span><div><b>The hairline moves on side shots</b><span class="d">On PID 147043 the hair part of Real-Me dropped to 0.04–0.07 on both side shots: the forehead got taller and the hair gained volume. Front shots hold better.</span></div><span class="chip bad">side shots</span></li>
+      <li><span class="i">03</span><div><b>Prompt wording is not the lever</b><span class="d">Five variants (identity lock, short "change only four things", edit-style, and low reasoning on two of them) all scored at or below the Studio prompt. Telling Muse not to retouch made it retouch more.</span></div><span class="chip plain">prompt</span></li>
+      <li><span class="i">04</span><div><b>No retouching control in the API</b><span class="d">The only options are model, prompt, images, size, n, output format, <code>reasoning_strength</code> and <code>safety_identifier</code>. Nothing controls skin, beautification or edit strength.</span></div><span class="chip plain">API</span></li>
+      <li><span class="i">05</span><div><b>ArcFace is too lenient for this</b><span class="d">ArcFace gave 0.67–0.72 to faces a person rates 0.3–0.4. That gap is why we built Real-Me (section 05).</span></div><span class="chip plain">QC</span></li>
+      <li><span class="i">06</span><div><b>Every <code>@ImageN</code> mention counts toward a 10-image cap</b><span class="d">With all mentions tagged, our 4-image Try On prompt failed with HTTP 400 ("prompt gives the planner 11 images"). The fix is to tag only the first mention of each image, which the 2.5 <code>MuseClient</code> does, so the app's prompts work unchanged.</span></div><span class="chip pick">fixed</span></li>
+      <li><span class="i">07</span><div><b>Muse Image 2 renders the exact size asked for</b><span class="d">1024 × 1536 in, 1024 × 1536 out, with no aspect mapping (262,144 to 4,608,000 pixels, sides in multiples of 16). Muse Image 1 keeps the aspect but picks its own resolution (1280 × 1920) and is about 3× slower.</span></div><span class="chip pick">size</span></li>
+      <li><span class="i">08</span><div><b>Billing is per picture, not per token</b><span class="d">Each call uses about 22–26k input and 7k output tokens, but it is billed a flat $0.01 per returned picture. Input images and failed calls are free.</span></div><span class="chip pick">cost</span></li>
+      <li><span class="i">09</span><div><b>Most likely lever: best-of-N</b><span class="d">The same input varies about ±0.04 ArcFace from one call to the next. Making 2–3 pictures per shot ($0.02–0.03) and keeping the best Real-Me would still cost less than one MAI picture. Not tested enough to recommend yet.</span></div><span class="chip plan">next</span></li>
+      <li><span class="i">10</span><div><b>The Meta key is blocked on billing (21 Dec)</b><span class="d">A Studio run on 21 Dec failed on all three shots with HTTP 402 <code>billing_not_configured</code>. The Meta developer team's billing has to be set up before any more Muse tests or app use.</span></div><span class="chip bad">blocked</span></li>
+    </ol>
+  </section>
+
+  <section class="sec chapter" id="m-next">
+    <div class="chapter-h"><span class="fnum">07</span><h2>Next</h2></div>
+    <ul class="bul">
+      <li>Fix billing on the Meta developer team, so the key works again.</li>
+      <li>Test best-of-N (2–3 pictures per shot, keep the top Real-Me) on 5+ PIDs against MAI 2.7.</li>
+      <li>Rate about six pictures by eye to calibrate Real-Me beyond its single anchor.</li>
+      <li>Try Muse on a phone through AR-iMac 2.5 (<code>.muse2</code>), checking hairline and skin against the customer's own scan, not only the frame.</li>
+      <li>Write the full Muse test report once there is more data.</li>
+    </ul>
+  </section>
+</div>
+
 <p class="foot">Lenskart · AR Try-On 2.0 · internal showcase · test results from 11 to 12 November 2026 · working numbers, subject to change.</p>
 </div>
 
@@ -1071,12 +1216,67 @@
     list.appendChild(a);
   });
 
+  /* ---------- muse tab ---------- */
+  var MUSE = {
+    h2h: [
+      { k: "4b01", h: "Muse Image 2 · PID 238655 · 11 s · $0.03", pick: false, rm: [0.74, 0.80, 0.36] },
+      { k: "0428", h: "MAI-Image 2.7 · PID 238655 · 38 s · $0.20", pick: true, rm: [0.67, 0.90, 0.73] }
+    ],
+    runs: [
+      { k: "c21b", h: "Muse Image 2 · Lenskart Dark Knight 2.0 (PID 256691) · Real-Me 0.65", rm: [0.42, 0.63, 0.90] },
+      { k: "f39b", h: "Muse Image 2 · Lenskart STUDIO Innovation, navy (PID 235441) · Real-Me 0.62", rm: [0.52, 0.66, 0.68] }
+    ],
+    v1: [
+      { k: "ae59", h: "Muse Image 2 · 12–15 s a picture · Real-Me 0.41", rm: [0.33, 0.58, 0.32] },
+      { k: "d2af", h: "Muse Image 1 · 26–39 s a picture · Real-Me 0.47", rm: [0.39, 0.51, 0.49] }
+    ]
+  };
+  var POSE = [["left", "Left"], ["front", "Front"], ["right", "Right"]];
+  function museRow(r) {
+    var row = el("div", "mrun");
+    row.appendChild(el("p", "col-h2" + (r.pick === false ? " old" : ""), r.h));
+    var ins = el("div", "mins");
+    ins.appendChild(el("p", null, "Customer photos"));
+    POSE.forEach(function (p) {
+      var src = "img/muse/" + r.k + "_in_" + p[0] + ".jpg", cap = "Customer photo, " + p[1].toLowerCase();
+      var b = el("button"), im = el("img"); b.type = "button"; b.setAttribute("aria-label", "Open " + cap);
+      im.src = src; im.alt = cap; im.loading = "lazy"; b.appendChild(im);
+      b.addEventListener("click", function () { open(src, cap); }); ins.appendChild(b);
+    });
+    row.appendChild(ins);
+    var outs = el("div", "mouts");
+    POSE.forEach(function (p, i) {
+      var s = r.rm[i], tone = s >= 0.7 ? "pick" : s >= 0.5 ? "warn" : "bad";
+      var f = card({ src: "img/muse/" + r.k + "_" + p[0] + ".jpg", title: p[1], chips: [["Real-Me " + s.toFixed(2), tone]] });
+      f.querySelector(".ph").classList.add("r23");
+      outs.appendChild(f);
+    });
+    row.appendChild(outs);
+    return row;
+  }
+  document.querySelectorAll("[data-muse]").forEach(function (box) {
+    var key = box.getAttribute("data-muse");
+    if (key === "lab") {
+      var g = el("div", "mlab");
+      [["lab1_sheet.jpg", "Round 1, Tester A: base, lock, edit (rows). Columns: right, front, left."],
+       ["lab2_sheet.jpg", "Round 2, Tester A: base, short, short + low, base + low (rows). Columns: right, front, left."]].forEach(function (w) {
+        var f = el("figure", "wide"), b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Open larger: " + w[1]);
+        var i = el("img"); i.src = "img/muse/" + w[0]; i.alt = w[1]; i.loading = "lazy"; b.appendChild(i);
+        b.addEventListener("click", function () { open("img/muse/" + w[0], w[1]); });
+        f.appendChild(b); var cap = el("figcaption"); cap.appendChild(el("span", "cap-text", w[1])); f.appendChild(cap); g.appendChild(f);
+      });
+      box.appendChild(g); return;
+    }
+    MUSE[key].forEach(function (r) { box.appendChild(museRow(r)); });
+  });
+
   /* ---------- tabs ---------- */
-  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27"];
+  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27", "muse"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
   var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
-  function fromHash() { var h = (location.hash || "").replace(/^#/, ""); if (JUMPS[h]) return "outputs"; return TABS.indexOf(h) >= 0 ? h : "prd"; }
+  var MJUMPS = { "m-h2h": 1, "m-runs": 1, "m-v1": 1, "m-lab": 1, "m-score": 1, "m-found": 1, "m-next": 1 };
+  function fromHash() { var h = (location.hash || "").replace(/^#/, ""); if (JUMPS[h]) return "outputs"; if (MJUMPS[h]) return "muse"; return TABS.indexOf(h) >= 0 ? h : "prd"; }
   function select(t, focus) {
     TABS.forEach(function (k) {
       var on = k === t;
@@ -1101,7 +1301,7 @@
   window.addEventListener("hashchange", function () {
     var h = (location.hash || "").replace(/^#/, "");
     select(fromHash(), false);
-    if (JUMPS[h]) { var s = document.getElementById(h); if (s) s.scrollIntoView(); }
+    if (JUMPS[h] || MJUMPS[h]) { var s = document.getElementById(h); if (s) s.scrollIntoView(); }
   });
   select(fromHash(), false);
 })();
