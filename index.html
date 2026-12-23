@@ -360,7 +360,9 @@
   .m2grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; margin-top: 26px; }
   .m2 h3 { margin: 0 0 4px; font-size: 16px; }
   .m2 .meta { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
-  .m2 .meta img { width: 72px; height: 48px; object-fit: contain; background: #fff; border-radius: 6px; }
+  .m2pid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; } .m2row .m2pid { max-width: 620px; }
+  .kpis.kpis3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .kpis.kpis3 { grid-template-columns: minmax(0, 1fr); } }
   .m2 .outs, .m2row .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .m2row { margin-top: 34px; } .m2row h3 { margin: 0 0 10px; font-size: 17px; }
   .m2row .cells.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .m2row .cells.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -929,7 +931,7 @@
   <header>
     <p class="eyebrow"><i></i>Meta Muse Image 2 · edit route · phone runs of 22 and 23 December 2026 · internal test</p>
     <h1>Muse result: the face now holds</h1>
-    <p class="story">After Meta's advice we stopped asking Muse for a new portrait. It now edits the customer's own photo: step 1 adds the eyewear, step 2 changes the backdrop and T-shirt. The person stays recognisable and the frame follows the catalogue closely, down to the temple logos. What is left to fix is how flattering the skin looks, and a few lens errors.</p>
+    <p class="story">After Meta's advice we stopped asking Muse for a new portrait. It now edits the customer's own photo: step 1 adds the eyewear, step 2 changes the backdrop and T-shirt. The person stays recognisable and the frame follows the catalogue closely, down to the temple logos. What is left to fix is how flattering the skin looks.</p>
     <div class="nb3dl">
       <a class="nb3btn" href="https://github.com/manvendrastuffdeck-manny/ar-imac2.5" target="_blank" rel="noopener">AR-iMac 2.5 repo</a>
       <a class="nb3btn ghost" href="#muse18">First Muse test (archive)</a>
@@ -937,17 +939,16 @@
   </header>
 
   <section class="sec" aria-label="Muse at a glance">
-    <div class="kpis kpis4">
+    <div class="kpis kpis3">
       <div class="kpi pick"><span class="k">Tested on a phone</span><span class="v">30 try-ons</span><span class="d">22 products, 89 pictures. 24 try-ons from a three-photo scan, 6 from one uploaded photo.</span></div>
       <div class="kpi pick"><span class="k">Time per picture</span><span class="v">17 s</span><span class="d">Median of 88 timed pictures. 66 took 20 s or less; the slowest took 44.5 s.</span></div>
-      <div class="kpi"><span class="k">Cost per try-on</span><span class="v">$0.06</span><span class="d">Front, left and right, two calls each at $0.01. $0.04 from one uploaded photo. Retries are extra.</span></div>
-      <div class="kpi"><span class="k">Clear lens errors</span><span class="v">2 of 89</span><span class="d">Checked by eye. Smaller tint and shape differences are listed in section 05.</span></div>
+      <div class="kpi"><span class="k">Cost per image</span><span class="v">$0.01</span><span class="d">Meta's flat price for each image Muse generates. A finished view uses two: eyewear, then studio.</span></div>
     </div>
   </section>
 
   <section class="sec chapter" id="n-scan">
     <div class="chapter-h"><span class="fnum">01</span><h2>From a three-photo scan</h2></div>
-    <p class="story">Each row shows the customer's three photos, then the three try-ons made from them. Face shape, hair, expression and head angle carry over. Tap any picture to enlarge it.</p>
+    <p class="story">Each set shows the product's catalogue photos, then the customer's three photos and the three try-ons made from them. Face shape, hair, expression and head angle carry over. Tap any picture to enlarge it.</p>
     <div data-muse2="feat"></div>
   </section>
 
@@ -1359,6 +1360,11 @@
     b.setAttribute("aria-label", "Open " + alt); im.src = src; im.alt = alt; im.loading = "lazy"; b.appendChild(im);
     b.addEventListener("click", function () { open(src, alt); }); f.appendChild(b); f.appendChild(el("figcaption", null, cap)); return f;
   }
+  function m2pid(n) {
+    var d = el("div", "m2pid");
+    ["front", "three-quarter", "temple"].forEach(function (v, k) { d.appendChild(m2cell(n + "_prod" + k, "Product, " + v, "PID " + M2[n][1] + ", catalogue photo, " + v)); });
+    return d;
+  }
   function m2outs(box, n) {
     var t = M2[n];
     M2P.forEach(function (p, i) {
@@ -1370,11 +1376,11 @@
     var key = box.getAttribute("data-muse2");
     function row(title, cls) { var r = el("div", "m2row"), c = el("div", "cells " + cls); r.appendChild(el("h3", null, title)); r.appendChild(c); box.appendChild(r); return c; }
     if (key === "feat") ["06", "10", "18", "23", "25", "29"].forEach(function (n) {
-      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c6");
+      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c6"); c.parentNode.insertBefore(m2pid(n), c);
       M2P.forEach(function (p) { c.appendChild(m2cell(n + "_in_" + p[0], "Photo, " + p[1].toLowerCase(), "Customer photo, " + p[1].toLowerCase())); }); m2outs(c, n);
     });
     if (key === "one") ["14", "15", "16", "17", "30", "31"].forEach(function (n) {
-      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c4"); c.appendChild(m2cell(n + "_in_front", "Uploaded photo", "Uploaded photo")); m2outs(c, n);
+      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c4"); c.parentNode.insertBefore(m2pid(n), c); c.appendChild(m2cell(n + "_in_front", "Uploaded photo", "Uploaded photo")); m2outs(c, n);
     });
     if (key === "fix") [["25_front", "PID 219826, front"], ["10_front", "PID 229036, front"], ["09_right", "PID 228997, right"], ["22_left", "PID 238660, left"]].forEach(function (k) {
       var c = row(k[1], "c4");
@@ -1383,9 +1389,8 @@
     if (key === "side") { var c = row("PID 238660 and PID 135212, left view", "c4");
       ["15", "30"].forEach(function (n) { c.appendChild(m2cell("side_" + n + "_now", "Now", "Side view now")); c.appendChild(m2cell("side_" + n + "_new", "With the studio step", "Side view with the studio step")); }); }
     if (key === "all") Object.keys(M2).sort().forEach(function (n) {
-      var a = el("article", "m2"), m = el("p", "meta"), im = el("img"), o = el("div", "outs"); a.appendChild(el("h3", null, M2[n][0]));
-      im.src = "img/muse2/" + n + "_prod.jpg"; im.alt = "Catalogue photo"; im.loading = "lazy"; m.appendChild(im);
-      m.appendChild(document.createTextNode("PID " + M2[n][1] + (["14", "15", "16", "17", "30", "31"].indexOf(n) >= 0 ? " \u00b7 one uploaded photo" : " \u00b7 three-photo scan"))); a.appendChild(m); m2outs(o, n); a.appendChild(o); box.appendChild(a);
+      var a = el("article", "m2"), m = el("p", "meta"), o = el("div", "outs"); a.appendChild(el("h3", null, M2[n][0]));
+      m.appendChild(document.createTextNode("PID " + M2[n][1] + (["14", "15", "16", "17", "30", "31"].indexOf(n) >= 0 ? " \u00b7 one uploaded photo" : " \u00b7 three-photo scan"))); a.appendChild(m); a.appendChild(m2pid(n)); m2outs(o, n); a.appendChild(o); box.appendChild(a);
     });
   });
 
