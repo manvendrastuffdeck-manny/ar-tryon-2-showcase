@@ -357,6 +357,17 @@
   .mouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .ph.r23 { aspect-ratio: 2 / 3; }
   .mlab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 26px; }
+  .m2grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; margin-top: 26px; }
+  .m2 h3 { margin: 0 0 4px; font-size: 16px; }
+  .m2 .meta { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .m2 .meta img { width: 72px; height: 48px; object-fit: contain; background: #fff; border-radius: 6px; }
+  .m2 .outs, .m2row .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .m2row { margin-top: 34px; } .m2row h3 { margin: 0 0 10px; font-size: 17px; }
+  .m2row .cells.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .m2row .cells.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .m2c { margin: 0; min-width: 0; } .m2c button { appearance: none; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
+  .m2c img { display: block; width: 100%; height: auto; } .m2c figcaption { margin-top: 5px; font: 400 11px/1.4 var(--mono); color: var(--muted); }
+  .m2c.na { display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
+  @media (max-width: 820px) { .m2grid { grid-template-columns: minmax(0, 1fr); } .m2row .cells.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .m2row .cells.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .kpis.kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
   @media (max-width: 820px) { .mrun { grid-template-columns: minmax(0, 1fr); } .mins { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mins p { grid-column: 1 / -1; } .mlab { grid-template-columns: minmax(0, 1fr); } .kpis.kpis4 { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .mouts { gap: 8px; } }
@@ -377,6 +388,7 @@
       <button type="button" role="tab" id="tab-nb3" class="tab" aria-selected="false" aria-controls="panel-nb3" tabindex="-1" data-tab="nb3">NB3 test</button>
       <button type="button" role="tab" id="tab-mai27" class="tab" aria-selected="false" aria-controls="panel-mai27" tabindex="-1" data-tab="mai27">MAI 2.7 test</button>
       <button type="button" role="tab" id="tab-muse" class="tab" aria-selected="false" aria-controls="panel-muse" tabindex="-1" data-tab="muse">Muse test</button>
+      <button type="button" role="tab" id="tab-muse18" class="tab" aria-selected="false" aria-controls="panel-muse18" tabindex="-1" data-tab="muse18">Muse archive</button>
     </div>
   </div>
 
@@ -915,8 +927,83 @@
 
 <div class="panel" id="panel-muse" role="tabpanel" aria-labelledby="tab-muse" hidden>
   <header>
-    <p class="eyebrow"><i></i>Meta Muse Image 2 &amp; Muse Image 1 · tested 18 December 2026 · for testing, not customers</p>
-    <h1>Muse result</h1>
+    <p class="eyebrow"><i></i>Meta Muse Image 2 · edit route · phone runs of 22 and 23 December 2026 · internal test</p>
+    <h1>Muse result: the face now holds</h1>
+    <p class="story">After Meta's advice we stopped asking Muse for a new portrait. It now edits the customer's own photo: step 1 adds the eyewear, step 2 changes the backdrop and T-shirt. The person stays recognisable and the frame follows the catalogue closely, down to the temple logos. What is left to fix is how flattering the skin looks, and a few lens errors.</p>
+    <div class="nb3dl">
+      <a class="nb3btn" href="https://github.com/manvendrastuffdeck-manny/ar-imac2.5" target="_blank" rel="noopener">AR-iMac 2.5 repo</a>
+      <a class="nb3btn ghost" href="#muse18">First Muse test (archive)</a>
+    </div>
+  </header>
+
+  <section class="sec" aria-label="Muse at a glance">
+    <div class="kpis kpis4">
+      <div class="kpi pick"><span class="k">Tested on a phone</span><span class="v">30 try-ons</span><span class="d">22 products, 89 pictures. 24 try-ons from a three-photo scan, 6 from one uploaded photo.</span></div>
+      <div class="kpi pick"><span class="k">Time per picture</span><span class="v">17 s</span><span class="d">Median of 88 timed pictures. 66 took 20 s or less; the slowest took 44.5 s.</span></div>
+      <div class="kpi"><span class="k">Cost per try-on</span><span class="v">$0.06</span><span class="d">Front, left and right, two calls each at $0.01. $0.04 from one uploaded photo. Retries are extra.</span></div>
+      <div class="kpi"><span class="k">Clear lens errors</span><span class="v">2 of 89</span><span class="d">Checked by eye. Smaller tint and shape differences are listed in section 05.</span></div>
+    </div>
+  </section>
+
+  <section class="sec chapter" id="n-scan">
+    <div class="chapter-h"><span class="fnum">01</span><h2>From a three-photo scan</h2></div>
+    <p class="story">Each row shows the customer's three photos, then the three try-ons made from them. Face shape, hair, expression and head angle carry over. Tap any picture to enlarge it.</p>
+    <div data-muse2="feat"></div>
+  </section>
+
+  <section class="sec chapter" id="n-one">
+    <div class="chapter-h"><span class="fnum">02</span><h2>From one uploaded photo</h2></div>
+    <p class="story">The front view is an edit of the uploaded photo. There is no side photo to edit, so Muse creates the left and right views as new pictures from the front photo and the product photos. The person is recognisable, but these side faces are Muse's estimate, not a record of the real profile. They also come back on a grey wall in a narrower shape, because they skip the studio step.</p>
+    <div data-muse2="one"></div>
+  </section>
+
+  <section class="sec chapter" id="n-skin">
+    <div class="chapter-h"><span class="fnum">03</span><h2>The open issue: skin looks harsher than the photo</h2></div>
+    <p class="story">In the first test Muse smoothed faces too much. The edit route does the opposite: fine skin detail went up in 69 of 71 scan views, to about twice the scan's level, and about half the views came out darker. Pores, spots and shadows stand out. Our prompts say "do not retouch" and keep the phone's lighting, so nothing softens the face.</p>
+    <p class="story">We tested a softer second step on four scans. Asking for soft, even studio light lifted the shadows. Sending the original scan along with it also kept skin brightness almost level with the scan on three of the four; the fourth came out lighter.</p>
+    <div data-muse2="fix"></div>
+    <p class="note">One picture per version and four scans, so this is a direction, not a result. Fine skin detail stayed above the scan in every version; the visible gain comes from the light. The new wording is not in the app yet.</p>
+  </section>
+
+  <section class="sec chapter" id="n-side">
+    <div class="chapter-h"><span class="fnum">04</span><h2>Matching the side views to the front</h2></div>
+    <p class="story">Running the studio step on the side views of a one-photo try-on gives them the same white backdrop. It adds one call, $0.01 a view. Tested on two pictures; the narrower shape still has to be fixed.</p>
+    <div data-muse2="side"></div>
+  </section>
+
+  <section class="sec chapter" id="n-found">
+    <div class="chapter-h"><span class="fnum">05</span><h2>What still goes wrong</h2></div>
+    <ol class="req">
+      <li><span class="i">01</span><div><b>Lens tint lost in two pictures</b><span class="d">PID 241109, left: the far lens is clear where it passes the edge of the face. PID 246815, front from one photo: the pink lenses came out milky.</span></div><span class="chip bad">product</span></li>
+      <li><span class="i">02</span><div><b>Tint can differ between views</b><span class="d">PID 242174 is purple from the front and brown from the left. PID 241458 also turns browner from the left.</span></div><span class="chip warn">product</span></li>
+      <li><span class="i">03</span><div><b>Narrow rectangles look taller</b><span class="d">PIDs 241117 and 241112 have deeper lenses in the try-on than in the catalogue photo.</span></div><span class="chip warn">product</span></li>
+      <li><span class="i">04</span><div><b>Leftovers from the original photo</b><span class="d">An open jacket stayed on in several pictures of one scan, and a red ornament from the room stayed beside the frame on PID 246243.</span></div><span class="chip warn">clean-up</span></li>
+      <li><span class="i">05</span><div><b>Frame size is not a fit check</b><span class="d">Muse gets the frame width in millimetres but no measurement of the face, so size on the face is its best guess.</span></div><span class="chip plain">limit</span></li>
+    </ol>
+  </section>
+
+  <section class="sec chapter" id="n-all">
+    <div class="chapter-h"><span class="fnum">06</span><h2>All 30 try-ons</h2></div>
+    <p class="story">Every try-on from the two days, good and bad, in the order they were made.</p>
+    <div class="m2grid" data-muse2="all"></div>
+  </section>
+
+  <section class="sec chapter" id="n-next">
+    <div class="chapter-h"><span class="fnum">07</span><h2>Next</h2></div>
+    <ul class="bul">
+      <li>Choose the skin look by eye, then test it on more scans before it goes into the app.</li>
+      <li>Add the studio step to the side views of one-photo try-ons.</li>
+      <li>Add an automatic lens and frame check that retries a bad picture.</li>
+      <li>Score this set with Real-Me and run MAI-Image 2.7 on the same scans. Neither has been done, so there is no like-for-like ranking yet.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="panel" id="panel-muse18" role="tabpanel" aria-labelledby="tab-muse18" hidden>
+  <header>
+    <p class="eyebrow"><i></i>Meta Muse Image 2 &amp; Muse Image 1 · archive · tested 18 December 2026</p>
+    <h1>Muse archive: the first test</h1>
+    <p class="story">Kept for the record. These pictures used the old route, which asked Muse to create a new portrait from reference photos. Since 22 December we edit the customer's own photo instead, so the costs, scores and findings below do not describe the current results. The billing block in finding 10 is also resolved. <a href="#muse">See the current results</a>.</p>
     <div class="nb3dl">
       <a class="nb3btn" href="https://github.com/manvendrastuffdeck-manny/ar-imac2.5" target="_blank" rel="noopener">AR-iMac 2.5 repo (Muse backend)</a>
       <a class="nb3btn ghost" href="#mai27">Compare with the MAI 2.7 test</a>
@@ -1264,13 +1351,52 @@
     MUSE[key].forEach(function (r) { box.appendChild(museRow(r)); });
   });
 
+  /* ---------- muse edit route (Dec 22-23) ---------- */
+  var M2 = {"02": ["Vincent Chase Silver Rectangle", 241117, [null, 15.9, 18.1]], "03": ["Lenskart Hustlr Blue Sky Square", 207481, [12.8, 16.3, 18.2]], "04": ["Lenskart Navy Geometric, Spiderman", 246243, [17.3, 18.8, 15.6]], "05": ["Lenskart Studio Black Square, Dark Knight 2.0", 219830, [14.7, 18.7, 19.5]], "06": ["Lenskart STUDIO Silver Cat Eye", 236148, [15.2, 11.9, 14.7]], "07": ["Lenskart STUDIO Silver Cat Eye", 236148, [11.9, 12.8, 17.5]], "08": ["Vincent Chase Shiny Gold Aviator", 241431, [17.3, 15.4, 15.5]], "09": ["Lenskart Air Black Rectangle", 228997, [23.7, 17.6, 16.7]], "10": ["Lenskart Air Pink Cat-eye", 229036, [21.4, 20.3, 14.8]], "11": ["Vincent Chase Gold Rectangle", 241112, [16.8, 17.6, 16.8]], "12": ["Vincent Chase Rose Gold Oval", 241109, [44.5, 42.8, 20.7]], "13": ["Vincent Chase Gold Cat-eye", 246815, [23.1, 20.1, 23.8]], "14": ["Vincent Chase Gold Cat-eye", 246815, [27.5, 32.7, 19.7]], "15": ["Meller Black Aviator", 238660, [19.8, 22.1, 11.3]], "16": ["Meller Gold Oval", 239175, [13.6, 8.7, 17.7]], "17": ["Lenskart Hustlr Pine Green Square", 242763, [18.5, 7.9, 7.6]], "18": ["Lenskart Air Transparent Pink Cat-eye", 242248, [17.6, 14.6, 14.6]], "19": ["Lenskart Black Square", 242174, [15.9, 15.2, 13.0]], "20": ["Vincent Chase Silver Rectangle", 241117, [13.9, 15.0, 12.6]], "21": ["Vincent Chase Brown Aviator", 241458, [17.0, 18.6, null]], "22": ["Meller Black Aviator", 238660, [20.7, 14.6, 21.2]], "23": ["Vincent Chase Black Cat-eye", 137934, [16.5, 15.3, 17.2]], "24": ["Lenskart Studio Black Square, Dark Knight 2.0", 219826, [12.7, 15.9, 18.4]], "25": ["Lenskart Studio Black Square, Dark Knight 2.0", 219826, [15.8, 15.6, 12.6]], "26": ["Vincent Chase Brown Aviator", 241458, [14.6, 12.6, 19.3]], "27": ["OWNDAYS Silver Rectangle", 220595, [27.6, 15.8, 13.6]], "28": ["Lenskart STUDIO Silver Cat Eye", 236148, [17.7, 27.4, 21.4]], "29": ["Vincent Chase Gold Rectangle", 256977, [27.6, 27.9, 26.9]], "30": ["John Jacobs Silver Square", 135212, [20.4, 20.7, 14.8]], "31": ["Vincent Chase Silver Rectangle", 241117, [15.8, 19.2, 8.6]]};
+  var M2P = [["front", "Front"], ["left", "Left"], ["right", "Right"]];
+  function m2cell(file, cap, alt) {
+    var f = el("figure", "m2c"), b = el("button"), im = el("img"), src = "img/muse2/" + file + ".jpg"; b.type = "button";
+    b.setAttribute("aria-label", "Open " + alt); im.src = src; im.alt = alt; im.loading = "lazy"; b.appendChild(im);
+    b.addEventListener("click", function () { open(src, alt); }); f.appendChild(b); f.appendChild(el("figcaption", null, cap)); return f;
+  }
+  function m2outs(box, n) {
+    var t = M2[n];
+    M2P.forEach(function (p, i) {
+      if (n === "21" && p[0] === "right") { box.appendChild(el("div", "m2c na", "Not made")); return; }
+      box.appendChild(m2cell(n + "_" + p[0], p[1] + (t[2][i] ? " \u00b7 " + t[2][i].toFixed(1) + " s" : ""), "Try-on, PID " + t[1] + ", " + p[1].toLowerCase()));
+    });
+  }
+  document.querySelectorAll("[data-muse2]").forEach(function (box) {
+    var key = box.getAttribute("data-muse2");
+    function row(title, cls) { var r = el("div", "m2row"), c = el("div", "cells " + cls); r.appendChild(el("h3", null, title)); r.appendChild(c); box.appendChild(r); return c; }
+    if (key === "feat") ["06", "10", "18", "23", "25", "29"].forEach(function (n) {
+      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c6");
+      M2P.forEach(function (p) { c.appendChild(m2cell(n + "_in_" + p[0], "Photo, " + p[1].toLowerCase(), "Customer photo, " + p[1].toLowerCase())); }); m2outs(c, n);
+    });
+    if (key === "one") ["14", "15", "16", "17", "30", "31"].forEach(function (n) {
+      var c = row(M2[n][0] + " \u00b7 PID " + M2[n][1], "c4"); c.appendChild(m2cell(n + "_in_front", "Uploaded photo", "Uploaded photo")); m2outs(c, n);
+    });
+    if (key === "fix") [["25_front", "PID 219826, front"], ["10_front", "PID 229036, front"], ["09_right", "PID 228997, right"], ["22_left", "PID 238660, left"]].forEach(function (k) {
+      var c = row(k[1], "c4");
+      [["scan", "Customer photo"], ["a", "Now, in the app"], ["b", "Softer light"], ["c", "Softer light + scan as reference"]].forEach(function (v) { c.appendChild(m2cell("fix_" + k[0] + "_" + v[0], v[1], k[1] + ": " + v[1].toLowerCase())); });
+    });
+    if (key === "side") { var c = row("PID 238660 and PID 135212, left view", "c4");
+      ["15", "30"].forEach(function (n) { c.appendChild(m2cell("side_" + n + "_now", "Now", "Side view now")); c.appendChild(m2cell("side_" + n + "_new", "With the studio step", "Side view with the studio step")); }); }
+    if (key === "all") Object.keys(M2).sort().forEach(function (n) {
+      var a = el("article", "m2"), m = el("p", "meta"), im = el("img"), o = el("div", "outs"); a.appendChild(el("h3", null, M2[n][0]));
+      im.src = "img/muse2/" + n + "_prod.jpg"; im.alt = "Catalogue photo"; im.loading = "lazy"; m.appendChild(im);
+      m.appendChild(document.createTextNode("PID " + M2[n][1] + (["14", "15", "16", "17", "30", "31"].indexOf(n) >= 0 ? " \u00b7 one uploaded photo" : " \u00b7 three-photo scan"))); a.appendChild(m); m2outs(o, n); a.appendChild(o); box.appendChild(a);
+    });
+  });
+
   /* ---------- tabs ---------- */
-  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27", "muse"];
+  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27", "muse", "muse18"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
   var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
   var MJUMPS = { "m-h2h": 1, "m-runs": 1, "m-v1": 1, "m-lab": 1, "m-score": 1, "m-found": 1, "m-next": 1 };
-  function fromHash() { var h = (location.hash || "").replace(/^#/, ""); if (JUMPS[h]) return "outputs"; if (MJUMPS[h]) return "muse"; return TABS.indexOf(h) >= 0 ? h : "prd"; }
+  var NJUMPS = { "n-scan": 1, "n-one": 1, "n-skin": 1, "n-side": 1, "n-found": 1, "n-all": 1, "n-next": 1 };
+  function fromHash() { var h = (location.hash || "").replace(/^#/, ""); if (JUMPS[h]) return "outputs"; if (MJUMPS[h]) return "muse18"; if (NJUMPS[h]) return "muse"; return TABS.indexOf(h) >= 0 ? h : "prd"; }
   function select(t, focus) {
     TABS.forEach(function (k) {
       var on = k === t;
@@ -1295,7 +1421,7 @@
   window.addEventListener("hashchange", function () {
     var h = (location.hash || "").replace(/^#/, "");
     select(fromHash(), false);
-    if (JUMPS[h] || MJUMPS[h]) { var s = document.getElementById(h); if (s) s.scrollIntoView(); }
+    if (JUMPS[h] || MJUMPS[h] || NJUMPS[h]) { var s = document.getElementById(h); if (s) s.scrollIntoView(); }
   });
   select(fromHash(), false);
 })();
