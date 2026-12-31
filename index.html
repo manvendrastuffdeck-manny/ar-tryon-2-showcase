@@ -368,6 +368,12 @@
   .m2row .cells.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .m2row .cells.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .m2c { margin: 0; min-width: 0; } .m2c button { appearance: none; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; }
   .m2c img { display: block; width: 100%; height: auto; } .m2c figcaption { margin-top: 5px; font: 400 11px/1.4 var(--mono); color: var(--muted); }
+  .i46set { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .i46set h3 { margin: 0 0 4px; font-size: 18px; } .i46set .meta { margin: 0 0 14px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .i46prod, .i46outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .i46outs { margin-top: 14px; } .i46sheet { margin-top: 14px; max-width: calc((100% - 24px) / 3); }
+  .i46outs .m2c.na { aspect-ratio: 3 / 4; }
+  @media (max-width: 640px) { .i46outs { grid-template-columns: minmax(0, 1fr); } .i46sheet { max-width: 100%; } }
   .m2c.na { display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font: 400 11px/1.4 var(--mono); }
   @media (max-width: 820px) { .m2grid { grid-template-columns: minmax(0, 1fr); } .m2row .cells.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .m2row .cells.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .kpis.kpis4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } }
@@ -390,6 +396,7 @@
       <button type="button" role="tab" id="tab-nb3" class="tab" aria-selected="false" aria-controls="panel-nb3" tabindex="-1" data-tab="nb3">NB3 test</button>
       <button type="button" role="tab" id="tab-mai27" class="tab" aria-selected="false" aria-controls="panel-mai27" tabindex="-1" data-tab="mai27">MAI 2.7 test</button>
       <button type="button" role="tab" id="tab-muse" class="tab" aria-selected="false" aria-controls="panel-muse" tabindex="-1" data-tab="muse">Muse test</button>
+      <button type="button" role="tab" id="tab-id46" class="tab" aria-selected="false" aria-controls="panel-id46" tabindex="-1" data-tab="id46">Id 4.6- Finetune (LoRA) 30 dec</button>
       <button type="button" role="tab" id="tab-muse18" class="tab" aria-selected="false" aria-controls="panel-muse18" tabindex="-1" data-tab="muse18">Muse archive</button>
     </div>
   </div>
@@ -999,6 +1006,15 @@
   </section>
 </div>
 
+<div class="panel" id="panel-id46" role="tabpanel" aria-labelledby="tab-id46" hidden>
+  <header>
+    <p class="eyebrow"><i></i>Ideogram 4.6 Finetune (LoRA) · LK 2.0 app on a phone · 30 December 2026</p>
+    <h1>Ideogram 4.6 Finetune: phone test</h1>
+    <p class="story">66 try-ons of 21 products on 9 people. Each set shows the product, the three try-ons, then the sheet the app saved, with the customer's own photos.</p>
+  </header>
+  <section class="sec" aria-label="All try-ons"><div data-id46></div></section>
+</div>
+
 <div class="panel" id="panel-muse18" role="tabpanel" aria-labelledby="tab-muse18" hidden>
   <header>
     <p class="eyebrow"><i></i>Meta Muse Image 2 &amp; Muse Image 1 · archive · tested 18 December 2026</p>
@@ -1392,8 +1408,29 @@
     });
   });
 
+  /* ---------- ideogram 4.6 finetune (Dec 30) ---------- */
+  var I46 = [{"k":"s03","pid":241296,"t":"Purple Gradient Black Full Rim Cat Eye John Jacobs Gilded 3 0 JJ S70311 Polarized Sunglasses","p":"A","m":[1,1,1]},{"k":"s30","pid":243574,"t":"Purple Gradient Pink Full Rim Geometric Lenskart IP LK S000744 Polarized Sunglasses","p":"I","m":[1,1,1]},{"k":"s06","pid":241935,"t":"Green Gold Full Rim Clubmaster Vincent Chase Polarized Metal VC S19158 Polarized Sunglasses","p":"A","m":[1,1,1]},{"k":"s22","pid":239322,"t":"Brown Gold Full Rim Oval John Jacobs Celestia JJ S70255 Sunglasses","p":"G","m":[1,1,1]},{"k":"s01","pid":242764,"t":"Green Transparent Full Rim Square Lenskart Hustlr Z VC S19274 Sunglasses","p":"A","m":[1,1,1]},{"k":"s16","pid":146627,"t":"Grey Gold Brown Full Rim Rectangle Vincent Chase VC Sun Metal VC S13128 Polarized Sunglasses","p":"D","m":[1,1,1]},{"k":"s18","pid":209539,"t":"Blue Gradient Silver Black Full Rim Cat Eye Vincent Chase Economic exclusive range VC S15802-C3 Sunglasses","p":"E","m":[1,1,1]},{"k":"s12","pid":241832,"t":"Green Brown Full Rim Square Vincent Chase Non-metal VC S16750 Polarized Sunglasses","p":"C","m":[1,1,1]},{"k":"s05","pid":242941,"t":"Blue Gold Rimless Geometric Vincent Chase Metal VC S19326 Sunglasses","p":"A","m":[1,1,1]},{"k":"s08","pid":235520,"t":"Green Gradient Gold Half Rim Rectangle Vincent Chase Sun Metal VC S18275 Sunglasses","p":"B","m":[1,1,1]},{"k":"s11","pid":241832,"t":"Green Brown Full Rim Square Vincent Chase Non-metal VC S16750 Polarized Sunglasses","p":"A","m":[1,0,0]},{"k":"s15","pid":244824,"t":"Green Gradient Silver Rimless Geometric Vincent Chase VC Sun Metal VC S19528 Sunglasses","p":"C","m":[1,1,1]},{"k":"s02","pid":242763,"t":"Green Gradient Green Full Rim Square Lenskart Hustlr Z VC S19274 Sunglasses","p":"A","m":[1,1,1]},{"k":"s35","pid":209537,"t":"Pink Gunmetal Full Rim Cat Eye Vincent Chase VC Sun Metal VC S15802 Sunglasses","p":"I","m":[1,1,1]},{"k":"s04","pid":241936,"t":"Grey Gradient Full Rim Clubmaster Vincent Chase Polarized Metal VC S19158 Polarized Sunglasses","p":"A","m":[1,1,1]},{"k":"s29","pid":233509,"t":"Grey Black Full Rim Square John Jacobs Tints JJ S70150 Sunglasses","p":"H","m":[1,1,1]},{"k":"s21","pid":241113,"t":"Green Gunmetal Full Rim Rectangle Vincent Chase Polarized Metal VC S19020 Sunglasses","p":"F","m":[1,1,1]},{"k":"s26","pid":239330,"t":"Grey Black Full Rim Square John Jacobs Celestia JJ S70261 Polarized Sunglasses","p":"G","m":[1,1,0]},{"k":"s10","pid":136174,"t":"Crystal Transparent Full Rim Square John Jacobs Rich Acetate JJ E10235 Eyeglasses","p":"A","m":[1,1,1]},{"k":"s09","pid":235520,"t":"Green Gradient Gold Half Rim Rectangle Vincent Chase Sun Metal VC S18275 Sunglasses","p":"B","m":[1,1,1]},{"k":"s27","pid":210234,"t":"Black Grey Gradient Full Rim Square John Jacobs JJ Tints JJ S15906-C1 Sunglasses","p":"H","m":[1,1,1]},{"k":"s14","pid":242174,"t":"Brown Gradient Black Full Rim Square Lenskart IP LK S17253 Polarized Sunglasses","p":"C","m":[1,1,1]},{"k":"s07","pid":221895,"t":"Grey Matte Black Full Rim Clubmaster Vincent Chase Polarized Blend Edit VC S12973-M-C1 Sunglasses","p":"A","m":[1,1,1]}];
+  document.querySelectorAll("[data-id46]").forEach(function (box) {
+    function cell(file, cap, alt) {
+      var f = el("figure", "m2c"), b = el("button"), im = el("img"), src = "img/id46/" + file + ".jpg"; b.type = "button";
+      b.setAttribute("aria-label", "Open " + alt); im.src = src; im.alt = alt; im.loading = "lazy"; b.appendChild(im);
+      b.addEventListener("click", function () { open(src, alt); }); f.appendChild(b); f.appendChild(el("figcaption", null, cap)); return f;
+    }
+    I46.forEach(function (s) {
+      var a = el("article", "i46set"), pr = el("div", "i46prod"), o = el("div", "i46outs"), sh = el("div", "i46sheet");
+      a.appendChild(el("h3", null, s.t)); a.appendChild(el("p", "meta", "PID " + s.pid + " \u00b7 Tester " + s.p));
+      ["Front", "Three-quarter", "Temple side"].forEach(function (v, i) { pr.appendChild(cell(s.k + "_prod" + i, "Product, " + v.toLowerCase(), "PID " + s.pid + ", catalogue photo, " + v.toLowerCase())); });
+      ["Front", "Left", "Right"].forEach(function (v, i) {
+        if (!s.m[i]) { o.appendChild(el("div", "m2c na", v + ": not made")); return; }
+        o.appendChild(cell(s.k + "_" + v.toLowerCase(), v, "Try-on, PID " + s.pid + ", " + v.toLowerCase()));
+      });
+      sh.appendChild(cell(s.k + "_sheet", "App sheet: customer photos, product, try-ons", "App sheet, PID " + s.pid));
+      a.appendChild(pr); a.appendChild(o); a.appendChild(sh); box.appendChild(a);
+    });
+  });
+
   /* ---------- tabs ---------- */
-  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27", "muse", "muse18"];
+  var TABS = ["prd", "outputs", "fails", "wiring", "cost", "options", "nb3", "mai27", "muse", "id46", "muse18"];
   var tabEls = {}, panelEls = {};
   TABS.forEach(function (t) { tabEls[t] = document.getElementById("tab-" + t); panelEls[t] = document.getElementById("panel-" + t); });
   var JUMPS = { "o-app": 1, "o-arch": 1, "o-best": 1, "o-r4": 1, "o-r3": 1, "o-r2": 1, "o-r1": 1 };
